@@ -1267,7 +1267,7 @@ function renderView() {
 }
 function closeMenuGroups(except=''){document.querySelectorAll('[data-menu-group]').forEach(g=>{if(g.dataset.menuGroup===except)return;g.classList.remove('open');g.querySelector('[data-group-trigger]')?.setAttribute('aria-expanded','false')})}
 function bounceIcon(b){const i=b?.querySelector('svg');if(!i)return;i.classList.remove('icon-bounce');void i.offsetWidth;i.classList.add('icon-bounce')}
-$('#tabs').addEventListener('click',e=>{const trigger=e.target.closest('[data-group-trigger]');if(trigger){const id=trigger.dataset.groupTrigger,g=trigger.closest('[data-menu-group]'),open=!g.classList.contains('open');closeMenuGroups(id);g.classList.toggle('open',open);trigger.setAttribute('aria-expanded',String(open));bounceIcon(trigger);return}const b=e.target.closest('[data-tab]');if(!b)return;bounceIcon(b);closeMenuGroups();if(b.dataset.tab==='contract-management'){e.preventDefault();window.open('contract-management.html','_blank','noopener,noreferrer');return}go(b.dataset.tab)});
+$('#tabs').addEventListener('click',e=>{const trigger=e.target.closest('[data-group-trigger]');if(trigger){const id=trigger.dataset.groupTrigger,g=trigger.closest('[data-menu-group]'),open=!g.classList.contains('open');closeMenuGroups(id);g.classList.toggle('open',open);trigger.setAttribute('aria-expanded',String(open));bounceIcon(trigger);return}const b=e.target.closest('[data-tab]');if(!b)return;bounceIcon(b);closeMenuGroups();go(b.dataset.tab)});
 document.addEventListener('click',e=>{if(!e.target.closest('#tabs'))closeMenuGroups()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenuGroups()});
 
 /* =====================================================================
