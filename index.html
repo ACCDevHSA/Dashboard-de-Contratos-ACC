@@ -1192,18 +1192,10 @@ function renderContractManagement() {
   view.innerHTML = `<div style="width:100%;min-width:0;box-sizing:border-box">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px">
       <div><h2 style="margin:0 0 4px">General View</h2><p style="margin:0;color:#64748b;font-size:12px">Supplier contract directory with expandable categories and direct document access.</p></div>
-      <button type="button" id="openFullContractManagement" style="background:#253b65;color:white;padding:12px 18px;border:0;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer">Acessar Contract Management completo ↗</button>
+      <a href="https://accdevhsa.github.io/Dashboard-de-Contratos-ACC/contract-management.html" target="_blank" rel="noopener noreferrer" style="background:#253b65;color:white;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700;font-size:12px">Open full Contract Management ↗</a>
     </div>
     <iframe id="contractManagementFrame" title="General View" allow="clipboard-write" style="display:block;width:100%;height:calc(100vh - 205px);min-height:650px;border:1px solid #e0e6ee;border-radius:14px;background:#f7f9fc;box-sizing:border-box"></iframe>
   </div>`;
-  document.getElementById('openFullContractManagement').addEventListener('click', () => {
-    const bytes = Uint8Array.from(atob(CONTRACT_MANAGEMENT_HTML_B64), c => c.charCodeAt(0));
-    const fullHtml = new TextDecoder('utf-8').decode(bytes);
-    const url = URL.createObjectURL(new Blob([fullHtml], {type:'text/html;charset=utf-8'}));
-    const win = window.open(url, '_blank', 'noopener');
-    if (!win) { const link = document.createElement('a'); link.href = url; link.target = '_blank'; link.rel = 'noopener'; link.click(); }
-    setTimeout(() => URL.revokeObjectURL(url), 120000);
-  });
   const frame = document.getElementById('contractManagementFrame');
   const bytes = Uint8Array.from(atob(CONTRACT_MANAGEMENT_HTML_B64), c => c.charCodeAt(0));
   let html = new TextDecoder('utf-8').decode(bytes);
@@ -1213,7 +1205,6 @@ function renderContractManagement() {
     .side,.sidebar,.dashboard-tools{display:none!important}
     .main{display:block!important;grid-column:auto!important;grid-area:auto!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:12px!important;box-sizing:border-box!important}
     .main > :not(#generalView){display:none!important}
-    /* The embedded app has a legacy narrow grid track; detach General View from it. */
     .app,.main{position:static!important;min-width:0!important;max-width:none!important}
     #generalView{display:block!important;position:absolute!important;left:0!important;right:0!important;top:0!important;width:100vw!important;max-width:100vw!important;min-width:0!important;margin:0!important;padding:16px!important;box-sizing:border-box!important}
     #generalView .general-view-head,#generalView .general-stats,#generalView .general-table-toolbar,#generalView .general-table-wrap{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
