@@ -1501,6 +1501,7 @@ function radar(sel) {
   return `<svg viewBox="0 0 360 316" width="100%" style="max-width:420px;display:block;margin:0 auto">${g}</svg>`;
 }
 
+let dashboardCompareSuppliers=[];
 function renderDashboard() {
   const S = state.settings;
   // Supplier Registration is the dashboard master list. Supplier ID is the only pivot key.
@@ -1545,6 +1546,7 @@ function renderDashboard() {
   const counts = { gold: 0, silver: 0, bronze: 0, review: 0, none: 0 };
   all.forEach(s => counts[s.tier]++);
   const sups = state.dash.tier === 'all' ? all : all.filter(s => s.tier === state.dash.tier);
+  dashboardCompareSuppliers=sups;
 
   if (!all.length) {
     $('#view').innerHTML = '<div class="panel empty">No data yet. Add suppliers in the <b>Supplier Registration</b> tab or import records in <b>Settings</b>.</div>'; return;
@@ -1736,7 +1738,19 @@ $('#view').addEventListener('click', e => {
   if (r) {
     const id = r.dataset.radar, a = state.dash.radar, i = a.indexOf(id);
     if (i >= 0) { if (a.length > 1) a.splice(i, 1); } else { a.push(id); if (a.length > 4) a.shift(); }
-    renderDashboard();
+    // Only update this comparison, never re-render the whole dashboard.
+    const picked=state.dash.radar.map(key=>dashboardCompareSuppliers.find(s=>s.supplierId===key)).filter(Boolean);
+    const chips=r.closest('.radar-chips');
+    chips?.querySelectorAll('[data-radar]').forEach(button=>button.classList.toggle('on',state.dash.radar.includes(button.dataset.radar)));
+    const panel=chips?.parentElement;
+    if(panel){
+      const oldChart=chips.nextElementSibling;
+      const newChart=document.createElement('div');
+      newChart.innerHTML=radar(picked);
+      if(oldChart&&newChart.firstElementChild)oldChart.replaceWith(newChart.firstElementChild);
+      const legend=panel.querySelector('.radar-legend');
+      if(legend)legend.innerHTML=picked.map((s,k)=>`<span><i style="background:${RADAR_COLORS[k%4]}"></i>${esc(s.name)}</span>`).join('');
+    }
   }
 });
 
