@@ -717,13 +717,137 @@
 
 </style>
 <style id="mother-menu-ui">.tabs{overflow:visible!important;display:flex;align-items:flex-start;gap:4px}.lateral-menu-group{position:relative;display:inline-flex;align-items:flex-start}.mother-menu-stack{display:flex;flex-direction:column;min-width:196px}.lateral-menu-trigger{min-width:196px;justify-content:space-between}.group-label{display:inline-flex;align-items:center;gap:8px}.group-chevron{font-size:23px}.current-child-menu{display:flex;align-items:center;gap:7px;min-height:22px;margin:2px 10px 0 15px;color:var(--muted,#778197);font-size:11px;font-weight:700;white-space:nowrap}.current-child-menu.visible{color:var(--primary-ink,#8f0f1b)}.current-child-line{width:16px;height:1px;background:currentColor;position:relative}.current-child-line:before{content:"";position:absolute;left:0;top:-2px;width:5px;height:5px;border-radius:50%;background:currentColor}.current-child-name{max-width:158px;overflow:hidden;text-overflow:ellipsis}.current-child-placeholder{font-weight:500;font-style:italic}.lateral-submenu{display:none;position:absolute;left:calc(100% + 10px);top:0;z-index:10000;min-width:280px;padding:8px;background:var(--surface,#fff);border:1px solid var(--line,#e5e7eb);border-radius:12px;box-shadow:0 16px 38px #141c2d38}.lateral-menu-group.open .lateral-submenu{display:grid;gap:4px;animation:flyoutSide .2s ease}.lateral-submenu-item{display:flex;align-items:center;gap:10px;min-height:43px;padding:9px 12px;border:0;border-radius:9px;background:transparent;color:var(--muted);font:inherit;font-weight:700;text-align:left;cursor:pointer}.lateral-submenu-item:hover{background:var(--surface-2);transform:translateX(2px)}.lateral-submenu-item.active{background:var(--primary-soft);color:var(--primary-ink)}.lateral-empty{padding:14px 12px;color:var(--muted);font-size:12px}.icon-bounce{animation:iconBounce .52s cubic-bezier(.28,.84,.42,1)}@keyframes flyoutSide{from{opacity:0;transform:translateX(-9px)}to{opacity:1;transform:none}}@keyframes iconBounce{0%{transform:none}28%{transform:translateY(-7px) scale(1.12)}52%{transform:translateY(2px) scale(.96)}72%{transform:translateY(-3px) scale(1.04)}100%{transform:none}}@media(max-width:900px){.lateral-submenu{position:fixed;left:12px;right:12px;top:112px}.mother-menu-stack,.lateral-menu-trigger{min-width:170px}.current-child-name{max-width:132px}}</style><style id="hub-contract-summary-style">.hub-menu-label{padding:14px 13px 6px;font-size:10px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;opacity:.65}.hub-direct-tab{width:100%;display:flex!important;align-items:center;gap:9px;text-align:left!important}.hub-contract{color:#263449}.hub-contract-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}.hub-contract-head h2{margin:0;font-size:22px}.hub-contract-head p,.hub-contract-note{color:#64748b;font-size:12px}.hub-contract-open{display:inline-flex;padding:11px 15px;border-radius:9px;background:#253b65;color:white;text-decoration:none;font-size:12px;font-weight:750}.hub-contract-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.hub-contract-stats>div{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:15px}.hub-contract-stats b,.hub-contract-stats span{display:block}.hub-contract-stats b{font-size:24px;color:#a31a2b}.hub-contract-stats span{font-size:11px;color:#64748b}.hub-contract-toolbar{display:flex;gap:8px;margin-bottom:12px}.hub-contract-toolbar input{flex:1;min-width:0;padding:10px;border:1px solid #cbd5e1;border-radius:8px}.hub-contract-toolbar button{padding:9px 14px;border:1px solid #cbd5e1;border-radius:8px;background:white;cursor:pointer}.hub-contract-table-wrap{overflow:auto;border:1px solid #e2e8f0;border-radius:10px}.hub-contract-table{width:100%;border-collapse:collapse;min-width:670px;background:white}.hub-contract-table th{background:#293244;color:white;font-size:11px;text-align:left}.hub-contract-table th,.hub-contract-table td{padding:12px;border-bottom:1px solid #e2e8f0;vertical-align:top}.hub-contract-supplier{min-width:180px}.hub-contract-supplier small,.hub-contract-entry small{display:block;color:#64748b;font-size:11px;margin-top:4px}.hub-contract-expand{border:0;background:none;color:#263449;cursor:pointer;text-align:left;font-weight:750}.hub-contract-entry b{font-size:12px}.hub-contract-entry a{display:inline-block;margin-top:5px;font-size:11px;color:#2563eb}.hub-contract-empty{color:#94a3b8;font-size:11px}.hub-contract-details td{background:#f8fafc}.hub-contract-details td>div{display:inline-flex;vertical-align:top;flex-direction:column;gap:5px;margin:4px 25px 8px 0;font-size:11px}.hub-contract-details strong{color:#9d1d2b}.hub-contract-note{margin-top:12px}@media(max-width:720px){.hub-contract-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-contract-head{align-items:flex-start}}</style><style id="hub-compact-nav-expiration">.tabs{gap:3px!important;padding:0 16px!important;align-items:center!important;flex-wrap:nowrap;overflow-x:auto!important}.tabs .tab{height:37px!important;min-height:37px!important;padding:0 10px!important;gap:6px!important;font-size:12px!important;letter-spacing:0!important;flex:0 0 auto!important}.tabs .tab svg{width:16px!important;height:16px!important;flex:0 0 16px!important}.tabs .hub-menu-label{flex:0 0 auto!important;padding:0 9px 0 3px!important;font-size:9px!important;line-height:1.1!important;max-width:96px!important}.tabs .tab.active::after{left:9px!important;right:9px!important;height:2px!important}.tabs .icon-bounce{animation:iconBounce .52s cubic-bezier(.28,.84,.42,1)!important}.hub-contract-stats{grid-template-columns:repeat(6,minmax(0,1fr))!important}.hub-contract-stats>div{min-width:0;padding:13px!important}.hub-contract-stats b{font-size:22px!important}.hub-contract-stats span{font-size:10.5px!important}.hub-contract-alert.warning{background:#fffbeb!important;border-color:#fcd34d!important}.hub-contract-alert.warning b{color:#b45309!important}.hub-contract-alert.danger{background:#fff1f2!important;border-color:#fda4af!important}.hub-contract-alert.danger b{color:#be123c!important}.hub-contract-alert small{display:block;color:#64748b;font-size:9.5px;margin-top:4px}.hub-contract-subtitle{font-size:11px!important;margin-top:4px!important}.hub-contract-table{min-width:850px!important}.hub-contract-details[hidden]{display:none!important}@media(max-width:1200px){.hub-contract-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}}@media(max-width:650px){.hub-contract-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}.tabs .tab{padding:0 8px!important;font-size:11px!important}}</style><style id="nav-final-compact-fix">#tabs.tabs{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;padding:0 20px!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;min-height:43px!important;flex-wrap:nowrap!important}#tabs.tabs::-webkit-scrollbar{display:none!important}#tabs .hub-menu-label{display:none!important}#tabs .tab,#tabs .hub-direct-tab{box-sizing:border-box!important;display:inline-flex!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;height:36px!important;min-height:36px!important;margin:0!important;padding:0 12px!important;gap:7px!important;border-radius:7px 7px 0 0!important;font-size:12px!important;font-weight:700!important;letter-spacing:0!important;white-space:nowrap!important;line-height:1!important}#tabs .tab svg{width:16px!important;height:16px!important;flex:0 0 16px!important}#tabs .tab.active::after{left:9px!important;right:9px!important}#tabs .icon-bounce{animation:iconBounce .52s cubic-bezier(.28,.84,.42,1)!important}@media(max-width:640px){#tabs.tabs{padding:0 10px!important;gap:2px!important}#tabs .tab,#tabs .hub-direct-tab{font-size:11px!important;padding:0 9px!important}}</style><style id="ranking-limit-control-style">.ranking-panel .panel-title-centered{position:relative}.ranking-limit-control{display:inline-flex;align-items:center;gap:7px;margin:7px auto 10px;color:var(--text-soft);font-size:12px;font-weight:700}.ranking-limit-control select{width:58px;height:30px;padding:3px 7px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--text);font:inherit;cursor:pointer}.ranking-limit-control select:focus-visible{outline:2px solid var(--primary);outline-offset:2px}</style><style id="ranking-funnel-podium-v2">.supplier-podium{display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important;padding:34px 8px 12px!important;overflow:visible!important}.supplier-podium .podium-card{order:initial!important;width:var(--funnel-width)!important;max-width:900px!important;min-height:62px!important;grid-template-columns:42px minmax(100px,1fr) 90px 116px!important;gap:10px!important;padding:10px 15px!important;border-radius:11px!important;transition:transform .22s ease,box-shadow .22s ease!important}.supplier-podium .podium-card.podium-winner{position:relative;min-height:77px!important;border-width:2px!important;box-shadow:0 9px 24px rgba(15,23,42,.10)!important}.supplier-podium .podium-rank-1.podium-winner{border-color:#d6aa3b!important;background:linear-gradient(100deg,#fff9df,#fff 45%,#f6e3a3)!important;box-shadow:0 12px 30px rgba(166,120,22,.17)!important}.supplier-podium .podium-rank-2.podium-winner{border-color:#aeb9c9!important;background:linear-gradient(100deg,#f1f5f9,#fff 48%,#dce3ed)!important}.supplier-podium .podium-rank-3.podium-winner{border-color:#d6a47f!important;background:linear-gradient(100deg,#fff1e7,#fff 48%,#edd0b8)!important}.supplier-podium .podium-winner .podium-medal{width:35px!important;height:35px!important;display:grid!important;place-items:center!important;border-radius:50%!important;font-size:19px!important;font-weight:950!important;border:2px solid rgba(255,255,255,.9)!important;box-shadow:0 3px 9px rgba(15,23,42,.13)!important}.supplier-podium .podium-rank-1 .podium-medal{background:linear-gradient(135deg,#f7dc76,#b88617)!important;color:#593d08!important}.supplier-podium .podium-rank-2 .podium-medal{background:linear-gradient(135deg,#e5eaf1,#8c9aad)!important;color:#344256!important}.supplier-podium .podium-rank-3 .podium-medal{background:linear-gradient(135deg,#f0c29e,#b87343)!important;color:#5b2e16!important}.supplier-podium .podium-winner .podium-name{font-size:18px!important}.supplier-podium .podium-rank-1 .podium-name{font-size:19px!important}.supplier-podium .podium-winner .podium-score{font-size:25px!important}.supplier-podium .podium-card:hover{transform:translateY(-3px) scale(1.012)!important}.supplier-podium .podium-rank-4,.supplier-podium .podium-rank-5{min-height:60px!important}@media(max-width:800px){.supplier-podium{align-items:center!important;padding:22px 0 10px!important}.supplier-podium .podium-card{width:var(--funnel-width)!important;grid-template-columns:34px minmax(75px,1fr) 64px!important;gap:6px!important;padding:9px!important}.supplier-podium .podium-card .podium-tier{grid-column:2/4!important;grid-row:2!important}.supplier-podium .podium-winner .podium-name{font-size:14px!important}.supplier-podium .podium-winner .podium-score{font-size:19px!important}.supplier-podium .podium-winner .podium-medal{width:29px!important;height:29px!important;font-size:16px!important}}@media(max-width:520px){.supplier-podium .podium-card{width:max(78%,var(--funnel-width))!important;min-width:0!important}.supplier-podium .podium-name{font-size:12px!important}}</style><style id="operational-scorecard-style">.op-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:18px}.op-heading h2{font-size:23px;margin:0 0 5px}.op-heading p{font-size:12px;color:var(--text-soft);margin:0}.op-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}.op-kpis>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px}.op-kpis b{display:block;font-size:25px;color:var(--primary-ink)}.op-kpis span{font-size:12px;color:var(--text-soft)}.op-panel{padding:0!important;overflow:hidden}.op-panel-head{padding:20px 22px 12px}.op-panel-head h3{font-size:16px;font-weight:800}.op-panel-head p{font-size:12px;color:var(--text-soft);margin:6px 0}.op-table-wrap{overflow-x:auto}.op-table{width:100%;border-collapse:collapse;min-width:680px}.op-table th{background:#f4f6f9;color:#66738b;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:13px 16px}.op-table td{padding:11px 16px;border-top:1px solid #edf0f4;font-size:13px}.op-table tr:hover td{background:#fafbfd}.op-table td:first-child{min-width:190px}.op-table td:first-child small{display:block;color:#94a3b8;margin-top:3px;font-size:10px}.op-table .op-input{width:125px;min-width:0;max-width:none;padding:9px;border:1px solid #dbe1e8;border-radius:8px;background:#fff}.op-table .op-rating{width:160px;min-width:0;padding:9px;border:1px solid #dbe1e8;border-radius:8px;background:#fff}.op-score{display:inline-block;padding:8px 15px;border-radius:8px;min-width:60px;text-align:center;font-weight:800}.op-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:9px;padding:13px 20px;color:#64748b;font-size:11px;border-top:1px solid var(--line)}@media(max-width:680px){.op-kpis{gap:6px}.op-kpis>div{padding:11px}.op-kpis b{font-size:20px}.op-heading h2{font-size:20px}}</style><style id="contract-management-restructured">
-.cm-page{color:var(--text)}.cm-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}.cm-search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 14px;height:40px;min-width:240px;flex:1;max-width:420px;color:var(--text-soft)}.cm-search svg{width:18px}.cm-search input{border:0;outline:0;width:100%;font:inherit;min-width:0}.cm-full{text-decoration:none;white-space:nowrap}.cm-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}.cm-kpi{padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:11px;box-shadow:var(--shadow-1)}.cm-kpi b{display:block;font-size:24px;color:var(--primary-ink)}.cm-kpi b small{font-size:12px;color:var(--text-soft)}.cm-kpi span{display:block;margin-top:4px;font-size:11px;color:var(--text-soft)}.cm-panel{padding:0!important;overflow:hidden}.cm-table-wrap{overflow:auto;max-height:calc(100vh - 300px);min-height:280px}.cm-table{border-collapse:separate;border-spacing:0;width:100%;min-width:1120px}.cm-table th{position:sticky;top:0;z-index:2;padding:14px 12px;background:#f5f6f8;color:#566173;text-align:left;font-size:11px;font-weight:750;border-bottom:1px solid var(--line)}.cm-table th small{display:block;margin-top:3px;font-size:10px;font-weight:500;color:#8992a3}.cm-table td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:middle;background:#fff}.cm-table tbody tr:hover td{background:#fafbfd}.cm-table th:first-child,.cm-table td:first-child{min-width:110px}.cm-table th:nth-child(2),.cm-table td:nth-child(2){min-width:175px}.cm-table th:nth-child(n+3):nth-child(-n+6){min-width:165px}.cm-supplier{font-weight:700}.cm-contract{display:flex;flex-direction:column;align-items:flex-start;gap:7px}.cm-contract>b{font-size:12px;overflow-wrap:anywhere}.cm-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.cm-status{padding:4px 7px;border-radius:6px;font-size:10px;font-weight:800;background:#f1f5f9;color:#64748b}.cm-status.done{background:#dff3e7;color:#26734d}.cm-status.pending{background:#fff1d6;color:#98600b}.cm-points{font-size:11px;color:#64748b;font-weight:700}.cm-doc{display:inline-flex;padding:5px 9px;border-radius:7px;background:var(--primary-soft);color:var(--primary-ink);font-size:11px;font-weight:700;text-decoration:none}.cm-doc:hover{text-decoration:underline}.cm-no-link,.cm-missing{font-size:11px;color:#94a3b8}.cm-missing small{display:block;margin-top:5px}.cm-overall{min-width:110px}.cm-overall strong{font-size:22px;color:var(--primary-ink)}.cm-overall small{font-size:11px;color:var(--text-soft);margin-left:4px}.cm-progress{height:6px;background:#edf0f4;border-radius:999px;margin-top:8px;overflow:hidden}.cm-progress i{display:block;height:100%;background:#c8102e;border-radius:999px}.cm-empty{text-align:center;color:var(--text-soft);padding:35px!important}.cm-footnote{font-size:11px;line-height:1.6;color:var(--text-soft);margin-top:12px}@media(max-width:1050px){.cm-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:650px){.cm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cm-toolbar .cm-search{max-width:none;flex-basis:100%}.cm-table-wrap{max-height:none}}
+.cm-page{color:var(--text)}.cm-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}.cm-search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 14px;height:40px;min-width:240px;flex:1;max-width:420px;color:var(--text-soft)}.cm-search svg{width:18px}.cm-search input{border:0;outline:0;width:100%;font:inherit;min-width:0}.cm-full{text-decoration:none;white-space:nowrap}.cm-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.cm-kpi{padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:11px;box-shadow:var(--shadow-1)}.cm-kpi b{display:block;font-size:24px;color:var(--primary-ink)}.cm-kpi b small{font-size:12px;color:var(--text-soft)}.cm-kpi span{display:block;margin-top:4px;font-size:11px;color:var(--text-soft)}.cm-panel{padding:0!important;overflow:hidden}.cm-table-wrap{overflow:auto;max-height:calc(100vh - 300px);min-height:280px}.cm-table{border-collapse:separate;border-spacing:0;width:100%;min-width:1120px}.cm-table th{position:sticky;top:0;z-index:2;padding:14px 12px;background:#f5f6f8;color:#566173;text-align:left;font-size:11px;font-weight:750;border-bottom:1px solid var(--line)}.cm-table th small{display:block;margin-top:3px;font-size:10px;font-weight:500;color:#8992a3}.cm-table td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:middle;background:#fff}.cm-table tbody tr:hover td{background:#fafbfd}.cm-table th:first-child,.cm-table td:first-child{min-width:110px}.cm-table th:nth-child(2),.cm-table td:nth-child(2){min-width:175px}.cm-table th:nth-child(n+3):nth-child(-n+6){min-width:165px}.cm-supplier{font-weight:700}.cm-contract{display:flex;flex-direction:column;align-items:flex-start;gap:7px}.cm-contract>b{font-size:12px;overflow-wrap:anywhere}.cm-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.cm-status{padding:4px 7px;border-radius:6px;font-size:10px;font-weight:800;background:#f1f5f9;color:#64748b}.cm-status.done{background:#dff3e7;color:#26734d}.cm-status.pending{background:#fff1d6;color:#98600b}.cm-points{font-size:11px;color:#64748b;font-weight:700}.cm-doc{display:inline-flex;padding:5px 9px;border-radius:7px;background:var(--primary-soft);color:var(--primary-ink);font-size:11px;font-weight:700;text-decoration:none}.cm-doc:hover{text-decoration:underline}.cm-no-link,.cm-missing{font-size:11px;color:#94a3b8}.cm-missing small{display:block;margin-top:5px}.cm-overall{min-width:110px}.cm-overall strong{font-size:22px;color:var(--primary-ink)}.cm-overall small{font-size:11px;color:var(--text-soft);margin-left:4px}.cm-progress{height:6px;background:#edf0f4;border-radius:999px;margin-top:8px;overflow:hidden}.cm-progress i{display:block;height:100%;background:#c8102e;border-radius:999px}.cm-empty{text-align:center;color:var(--text-soft);padding:35px!important}.cm-footnote{font-size:11px;line-height:1.6;color:var(--text-soft);margin-top:12px}@media(max-width:1050px){.cm-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:650px){.cm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cm-toolbar .cm-search{max-width:none;flex-basis:100%}.cm-table-wrap{max-height:none}}
 </style><style id="cm-number-link-style">.cm-number-link{color:var(--primary-ink);font-size:12px;font-weight:750;text-decoration:underline;text-decoration-color:rgba(143,15,27,.3);text-underline-offset:3px;overflow-wrap:anywhere}.cm-number-link:hover{text-decoration-color:currentColor}.cm-number-link:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:3px}</style><style id="financial-overall-contract-style">
 .financial-table td.fin-overall-score,.financial-table td.fin-overall-cell,.financial-table td.fin-overall-score.fin-status-green,.financial-table td.fin-overall-score.fin-status-light-green,.financial-table td.fin-overall-score.fin-status-yellow,.financial-table td.fin-overall-score.fin-status-red,.financial-table td.fin-overall-cell.fin-status-green,.financial-table td.fin-overall-cell.fin-status-light-green,.financial-table td.fin-overall-cell.fin-status-yellow,.financial-table td.fin-overall-cell.fin-status-red{background:#fff!important;background-image:none!important;color:var(--text)!important;box-shadow:none!important;border-left:0!important;text-align:left!important;font-weight:500!important;min-width:120px!important}
 .financial-table tbody tr:hover td.fin-overall-score,.financial-table tbody tr:hover td.fin-overall-cell{background:#fafbfd!important}
 .financial-table .fin-overall-score-header,.financial-table .fin-overall-header{background:var(--surface)!important;color:var(--text-soft)!important;border-left:0!important}
 .financial-table td.fin-overall-score .cm-overall{min-width:105px}.financial-table td.fin-overall-score .cm-overall strong{font-size:22px;color:var(--primary-ink)}.financial-table td.fin-overall-score .cm-overall small{color:var(--text-soft);font-size:11px}.financial-table td.fin-overall-score .cm-progress{margin-top:7px}
 .financial-table td.fin-overall-cell .fin-overall-badge{display:inline;font-size:13px;font-weight:500;letter-spacing:normal;padding:0;white-space:nowrap;color:var(--text)}
+</style><style id="dashboard-navigation-development-v1">
+/* Navigation groups with accessible click/tap flyouts */
+#tabs.tabs{overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important;flex-wrap:wrap!important;align-items:stretch!important;gap:3px!important;padding:6px 20px!important;min-height:48px!important}
+#tabs .lateral-menu-group{position:relative;display:flex;align-items:stretch;min-width:0}
+#tabs .lateral-menu-trigger{width:auto!important;min-width:0!important;max-width:none!important;height:40px!important;min-height:40px!important;display:flex!important;gap:7px!important;padding:5px 12px!important;align-items:center!important;justify-content:flex-start!important;border-radius:8px!important}
+#tabs .lateral-menu-trigger svg{width:16px!important;height:16px!important;flex:0 0 16px!important}
+#tabs .nav-group-name{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.1}
+#tabs .nav-group-name small{font-size:9px;font-weight:500;max-width:145px;overflow:hidden;text-overflow:ellipsis;color:var(--text-soft)}
+#tabs .group-chevron{font-size:15px;color:var(--text-soft)}
+#tabs .lateral-submenu{position:absolute!important;top:calc(100% + 5px)!important;left:0!important;right:auto!important;min-width:245px!important;z-index:10000!important;box-shadow:0 16px 36px rgba(31,41,55,.18)!important}
+#tabs .lateral-menu-group.open .lateral-submenu{display:grid!important;gap:4px}
+#tabs .lateral-submenu-item{width:100%;font-size:12px;min-height:42px}
+#tabs .lateral-submenu-item svg{width:17px;height:17px}
+@media(max-width:800px){#tabs.tabs{padding:6px 10px!important}#tabs .lateral-submenu{position:absolute!important;top:calc(100% + 5px)!important;left:0!important;right:auto!important;min-width:min(265px,85vw)!important}}
+/* Ranking takes center stage, without a background card */
+.dashboard-rank-zone{display:flex;flex-direction:column;align-items:center;gap:10px;margin:20px auto 25px;width:100%;max-width:1120px}
+.dashboard-rank-zone .ranking-panel{width:100%;padding:6px 12px 0;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+.dashboard-rank-zone .ranking-panel:hover{box-shadow:none!important}
+.dashboard-rank-zone .panel-title-centered h3{font-size:22px;font-weight:800;color:#263449}
+.dashboard-rank-zone .panel-title-centered .desc{max-width:700px;margin:5px auto 0}
+.dashboard-rank-zone .supplier-podium{max-width:940px;margin:0 auto;padding-top:24px!important}
+.dashboard-rank-zone .tier-mini{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;width:min(650px,100%);margin:0 auto;padding:10px 18px;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:12px}
+.dashboard-rank-zone .tier-mini h3{margin:0;font-size:13px;color:#64748b;white-space:nowrap}
+.dashboard-rank-zone .tier-mini .donut-wrap{gap:12px;flex-wrap:nowrap}
+.dashboard-rank-zone .tier-mini .donut-wrap>svg{width:86px;height:86px}
+.dashboard-rank-zone .tier-mini .donut-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 13px;font-size:10px}
+.dashboard-rank-zone .tier-mini .donut-legend div{gap:5px}.dashboard-rank-zone .tier-mini .donut-legend i{width:8px;height:8px}.dashboard-rank-zone .tier-mini .donut-legend b{padding-left:6px}
+/* Development Assessment */
+.dev-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:18px}.dev-heading h2{margin:0;font-size:23px}.dev-heading p,.dev-note{font-size:12px;color:var(--text-soft);margin:5px 0}.dev-counter{padding:9px 13px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--primary-ink);font-size:12px;font-weight:800}.dev-panel{padding:0!important;overflow:hidden}.dev-table-wrap{overflow:auto;max-height:calc(100vh - 280px);min-height:240px}.dev-table{width:100%;min-width:1100px;border-collapse:separate;border-spacing:0}.dev-table th{position:sticky;top:0;z-index:2;padding:14px;background:#f4f6f9;color:#66738b;text-align:left;font-size:11px;border-bottom:1px solid var(--line)}.dev-table td{padding:11px 14px;border-bottom:1px solid var(--line);background:#fff}.dev-table tbody tr:hover td{background:#fafbfd}.dev-name{min-width:190px;font-weight:700}.dev-select{width:100%;min-width:175px;padding:9px 10px;border:1px solid #dbe1e8;border-radius:8px;background:#fff;color:var(--text);font:inherit;font-size:12px}.dev-select:focus-visible{outline:2px solid var(--primary);outline-offset:1px}.dev-note{margin-top:12px}
+@media(max-width:600px){.dashboard-rank-zone .tier-mini{gap:7px;padding:8px}.dashboard-rank-zone .tier-mini .donut-wrap>svg{width:70px;height:70px}.dashboard-rank-zone .ranking-panel{padding:4px!important}}
+</style><style id="ranking-motion-insights-v2">
+/* More breathing room between the funnel rows. */
+.dashboard-rank-zone{gap:22px!important;margin-top:30px!important;margin-bottom:42px!important;overflow:visible!important}
+.dashboard-rank-zone .supplier-podium{gap:22px!important;padding:32px 8px 28px!important;overflow:visible!important;isolation:isolate}
+.dashboard-rank-zone .supplier-podium .podium-card{min-height:82px!important;padding:16px 24px!important;border-radius:16px!important;position:relative;overflow:visible!important;box-shadow:0 9px 24px rgba(31,41,55,.075)!important;transition:transform .32s cubic-bezier(.22,1,.36,1),box-shadow .32s ease,border-color .32s ease!important}
+.dashboard-rank-zone .supplier-podium .podium-card.podium-winner{min-height:96px!important}
+.dashboard-rank-zone .supplier-podium .podium-card:hover,.dashboard-rank-zone .supplier-podium .podium-card.insight-open{transform:translateY(-5px) scale(1.012)!important;box-shadow:0 18px 42px rgba(31,41,55,.16)!important;z-index:100!important}
+.dashboard-rank-zone .supplier-podium .podium-card .podium-tooltip{display:none!important}
+.podium-insight-trigger{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:4px;border:1px solid rgba(100,116,139,.22);background:rgba(255,255,255,.76);color:#64748b;border-radius:999px;padding:6px 9px;font-size:12px;font-weight:750;cursor:pointer;z-index:2}
+.podium-insight-trigger:hover,.podium-insight-trigger:focus-visible{background:#fff;color:#8f0f1b;border-color:#c8102e;outline-offset:2px}
+.podium-insight-trigger span{font-size:10px}
+.dashboard-rank-zone .supplier-podium .podium-card{padding-right:94px!important}
+.podium-insight{position:absolute;top:calc(100% - 2px);right:0;z-index:200;width:min(425px,94vw);padding:19px 20px 17px;border:1px solid #dbe3ed;border-radius:16px;background:#fff;color:#263449;box-shadow:0 25px 65px rgba(15,23,42,.23);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-10px) scale(.97);transform-origin:top right;transition:opacity .24s ease,transform .3s cubic-bezier(.22,1,.36,1),visibility .24s}
+.podium-card:hover .podium-insight,.podium-card:focus-within .podium-insight,.podium-card.insight-open .podium-insight{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
+.insight-header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #e8edf3;padding-bottom:11px}.insight-header small{display:block;font-size:9px;color:#8995a6;letter-spacing:.09em;font-weight:800}.insight-header strong{display:block;margin-top:4px;font-size:15px}.insight-overall{font-size:25px;font-weight:900;color:#8f0f1b;white-space:nowrap}.insight-overall small{display:inline;font-size:10px;color:#94a3b8;letter-spacing:0}
+.insight-radar{max-width:285px;margin:3px auto -5px}.insight-radar svg{width:100%;max-height:225px;overflow:visible}
+.insight-metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px 15px;margin-top:10px}.insight-metric{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;font-size:10px}.insight-metric span{color:#64748b}.insight-metric b{font-size:10px;color:#263449}.insight-metric i{grid-column:1/-1;display:block;height:5px;border-radius:10px;background:#e9edf3;overflow:hidden}.insight-metric em{display:block;height:100%;background:linear-gradient(90deg,#c8102e,#e58b97);border-radius:10px;transition:width .6s ease}
+.insight-financial{display:flex;justify-content:space-between;gap:12px;margin-top:14px;padding:10px 0;border-top:1px solid #e8edf3;font-size:11px}.insight-financial span{color:#64748b}.insight-financial b{color:#8f0f1b}.insight-note{font-size:10px;line-height:1.4;color:#8b96a8;margin:0}
+/* Scroll entrance and filter rerender motion. */
+@keyframes dashboardFadeRise{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes podiumEntrance{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes trackSweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#view .motion-reveal:not(.motion-visible){opacity:0;transform:translateY(18px)}
+#view .motion-reveal.motion-visible{animation:dashboardFadeRise .65s cubic-bezier(.22,1,.36,1) both}
+#view .supplier-podium .podium-card.motion-reveal.motion-visible:not(.motion-settled){animation:podiumEntrance .65s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--rank-index,0) * 90ms)}
+#view .supplier-podium .podium-card.motion-reveal:not(.motion-visible){opacity:0;transform:translateY(18px)}
+#view .supplier-podium .podium-card.motion-settled{animation:none!important;opacity:1!important}
+#view .tier-mini.motion-visible .donut-wrap svg{animation:dashboardFadeRise .6s ease both}
+#view .podium-card.motion-visible .podium-score{transition:color .25s ease}
+#view .podium-card:hover .podium-score{color:#8f0f1b!important}
+#view .fchip{transition:background-color .25s ease,color .25s ease,transform .25s ease,box-shadow .25s ease!important}
+#view .fchip:hover{transform:translateY(-3px);box-shadow:0 6px 15px rgba(31,41,55,.1)}
+#view .fchip.on{box-shadow:0 3px 12px rgba(200,16,46,.15)}
+@media(max-width:800px){.dashboard-rank-zone .supplier-podium{gap:15px!important}.dashboard-rank-zone .supplier-podium .podium-card{padding:12px 82px 12px 12px!important;min-height:80px!important}.podium-insight-trigger{right:7px;padding:6px}.podium-insight-trigger span{display:none}.podium-insight{right:0;width:min(390px,92vw)}}
+@media(prefers-reduced-motion:reduce){#view .motion-reveal,#view .motion-reveal.motion-visible,#view .supplier-podium .podium-card.motion-visible{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}.podium-insight{transition:none!important}}
+</style><style id="ranking-left-sidepanel-v3">
+/* Dashboard ranking split: left funnel, right persistent performance panel. */
+.dashboard-rank-zone{max-width:none!important;width:100%!important;align-items:stretch!important;margin-left:0!important;margin-right:0!important}
+.dashboard-rank-zone .ranking-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,.95fr);gap:clamp(20px,3vw,48px);align-items:start;width:100%}
+.dashboard-rank-zone .ranking-layout .ranking-panel{width:100%!important;min-width:0!important;padding:0!important}
+.dashboard-rank-zone .ranking-layout .ranking-panel .panel-title-centered{text-align:left!important;padding-left:8px}
+.dashboard-rank-zone .ranking-layout .ranking-panel .panel-title-centered h3{text-align:left!important}
+.dashboard-rank-zone .ranking-layout .ranking-panel .panel-title-centered .desc{margin-left:0!important;margin-right:0!important}
+.dashboard-rank-zone .ranking-layout .ranking-panel .ranking-limit-control{margin-left:0!important}
+.dashboard-rank-zone .supplier-podium{align-items:flex-start!important;margin:0!important;max-width:none!important;width:100%!important;gap:22px!important;padding:25px 0 20px!important}
+.dashboard-rank-zone .supplier-podium .podium-card{max-width:none!important;margin-left:0!important;margin-right:0!important;min-width:0!important}
+.dashboard-rank-zone .supplier-podium .podium-card.ranking-selected{border-color:rgba(200,16,46,.48)!important;box-shadow:0 13px 34px rgba(200,16,46,.13)!important}
+.dashboard-rank-zone .supplier-podium .podium-card .podium-insight{display:none!important}
+.dashboard-rank-zone .ranking-side-panel{position:static;top:auto;margin-top:var(--supplier-panel-offset,0px);min-width:0;min-height:490px;padding:20px 22px;border:1px solid #dfe5ed;border-radius:18px;background:#fff;box-shadow:0 15px 38px rgba(31,41,55,.075)}
+.ranking-side-panel .ranking-side-content{width:100%}
+.ranking-side-panel .ranking-side-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:435px;text-align:center;gap:12px;color:#64748b;padding:22px}
+.ranking-side-empty>span{font-size:48px;color:#c8102e;opacity:.7}
+.ranking-side-empty strong{font-size:19px;color:#263449}
+.ranking-side-empty p{max-width:280px;font-size:12px;line-height:1.6;margin:0}
+.ranking-side-panel .insight-header{padding-bottom:15px}.ranking-side-panel .insight-header strong{font-size:18px}
+.ranking-side-panel .insight-radar{max-width:350px;margin:10px auto 0}
+.ranking-side-panel .insight-radar svg{max-height:270px!important}
+.ranking-side-panel .insight-metrics{gap:12px 18px;margin-top:15px}
+.ranking-side-panel .insight-metric{font-size:11px}.ranking-side-panel .insight-metric b{font-size:11px}
+.ranking-side-panel .insight-financial{margin-top:18px;padding:14px 0}
+@keyframes rankingSideEnter{from{opacity:.35;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+.ranking-side-enter{animation:rankingSideEnter .38s cubic-bezier(.22,1,.36,1) both}
+.dashboard-rank-zone .tier-mini{margin-top:6px!important}
+@media(max-width:1050px){.dashboard-rank-zone .ranking-layout{grid-template-columns:minmax(0,1fr) minmax(300px,.85fr);gap:18px}.dashboard-rank-zone .ranking-side-panel{padding:16px}}
+@media(max-width:760px){.dashboard-rank-zone .ranking-layout{grid-template-columns:1fr}.dashboard-rank-zone .ranking-side-panel{position:static;min-height:0}.ranking-side-panel .ranking-side-empty{min-height:170px}.dashboard-rank-zone .supplier-podium .podium-card{width:var(--funnel-width)!important}.ranking-side-panel .insight-radar{max-width:310px}}
+@media(prefers-reduced-motion:reduce){.ranking-side-enter{animation:none!important}}
+</style><script>
+// Align the fixed-in-document performance panel with the first ranking card.
+(function(){
+  let scheduled=false;
+  function align(){
+    scheduled=false;
+    const layout=document.querySelector('#view .dashboard-rank-zone .ranking-layout');
+    const panel=layout?.querySelector('.ranking-side-panel');
+    const first=layout?.querySelector('.supplier-podium .podium-card');
+    if(!layout||!panel)return;
+    if(window.matchMedia('(max-width:760px)').matches){panel.style.setProperty('--supplier-panel-offset','0px');return;}
+    // Use the podium's stable layout top rather than animated card transforms.
+    const podium=layout.querySelector('.supplier-podium');
+    const top=first&&podium ? podium.getBoundingClientRect().top + parseFloat(getComputedStyle(podium).paddingTop||0) : layout.getBoundingClientRect().top;
+    const offset=Math.max(0,Math.round(top-layout.getBoundingClientRect().top));
+    panel.style.setProperty('--supplier-panel-offset',offset+'px');
+  }
+  function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(align);}}
+  window.addEventListener('resize',schedule,{passive:true});
+  document.addEventListener('DOMContentLoaded',()=>{
+    const view=document.querySelector('#view');
+    if(view)new MutationObserver(schedule).observe(view,{childList:true});
+    schedule();
+  });
+})();
+</script><style id="ranking-details-pin-fix">
+.podium-insight-trigger.is-pinned{background:#8f0f1b!important;color:#fff!important;border-color:#8f0f1b!important;box-shadow:0 4px 12px rgba(143,15,27,.22)}
+.ranking-pinned-notice{margin-top:12px;padding:10px 12px;border-radius:8px;background:#fbe8eb;color:#8f0f1b;font-size:11px;font-weight:700;text-align:center}
 </style></head>
 <body>
 
@@ -1198,34 +1322,20 @@ const state = {
 const CONTRACT_DB_URL='https://vrcylvpudnhdplpdohml.supabase.co';
 const CONTRACT_DB_KEY='sb_publishable_CeG6_XWzmWhaetSRpgFQXw_AjylU7ho';
 const CONTRACT_FULL_URL='https://accdevhsa.github.io/Dashboard-de-Contratos-ACC/contract-management.html';
-  const CONTRACT_SCORE_KEY='supplierManagement.contractScores.v1';
-  const CONTRACT_SCORE_DEFAULTS={tooling:{concluded:25,pending:20},supply:{concluded:25,pending:20},tax:{concluded:25,pending:20},nda:{concluded:25,pending:20}};
-  function contractScoreSettings(){
-    let saved={};try{saved=JSON.parse(localStorage.getItem(CONTRACT_SCORE_KEY)||'{}')||{}}catch{}
-    const out=JSON.parse(JSON.stringify(CONTRACT_SCORE_DEFAULTS));
-    for(const type of Object.keys(out))for(const key of ['concluded','pending']){
-      const n=Number(saved?.[type]?.[key]);
-      if(saved?.[type]?.[key]!==undefined&&Number.isFinite(n)&&n>=0&&n<=100)out[type][key]=n;
-    }
-    return out;
-  }
 let contractSummaryToken=0;
 function renderContractManagement(){
     const token=++contractSummaryToken;
     const view=document.getElementById('view');
     view.innerHTML=`<section class="cm-page"><div class="cm-toolbar"><div class="cm-search">${ICON.search}<input id="cmSearch" type="search" placeholder="Search supplier, ID or contract..." aria-label="Search contracts"></div><span class="muted" id="cmCount">Loading...</span><span class="spacer"></span><button class="btn btn-tonal" type="button" id="cmRefresh">Refresh</button><a class="btn btn-primary cm-full" href="${CONTRACT_FULL_URL}" target="_blank" rel="noopener noreferrer">Open full Contract Management ↗</a></div>
     <div class="cm-kpis" id="cmKpis" aria-live="polite"><div class="cm-kpi">Loading contract data...</div></div>
-    <div class="panel table-panel cm-panel"><div class="cm-table-wrap"><table class="cm-table"><thead><tr><th>Supplier ID</th><th>Supplier</th><th>Tooling Loan Agreement</th><th>Supply</th><th>Tax Reform</th><th>NDA / Memorandum</th><th>Overall Score</th></tr></thead><tbody id="cmRows"><tr><td colspan="7" class="cm-empty">Loading...</td></tr></tbody></table></div></div><p class="cm-footnote">Only suppliers registered in Supplier Registration with a Fantasy Name are shown. Contract supplier names must match that Fantasy Name (ignoring case and extra spaces). Latest contract per category, based on creation date (then update date if unavailable). Scores are configurable in Settings; missing contracts and other statuses receive 0. Contract documents open using their saved links. NDA / Memorandum records saved in browser storage are available only on the same origin.</p></section>`;
+    <div class="panel table-panel cm-panel"><div class="cm-table-wrap"><table class="cm-table"><thead><tr><th>Supplier ID</th><th>Supplier</th><th>Tooling Loan Agreement</th><th>Supply</th><th>Tax Reform</th><th>NDA / Memorandum</th></tr></thead><tbody id="cmRows"><tr><td colspan="6" class="cm-empty">Loading...</td></tr></tbody></table></div></div><p class="cm-footnote">Only suppliers registered in Supplier Registration with a Fantasy Name are shown. Contract supplier names must match that Fantasy Name (ignoring case and extra spaces). Latest contract per category, based on creation date (then update date if unavailable). Contract documents open using their saved links. NDA / Memorandum records saved in browser storage are available only on the same origin.</p></section>`;
     const body=document.getElementById('cmRows'),search=document.getElementById('cmSearch'),kpis=document.getElementById('cmKpis');
     const client=window.supabase?.createClient(CONTRACT_DB_URL,CONTRACT_DB_KEY);
     const types=['tooling','supply','tax','nda'];
-    const scoring=contractScoreSettings();
-    const maxScore=types.reduce((n,t)=>n+scoring[t].concluded,0);
     const clean=v=>String(v??'').trim();
     const safe=v=>esc(v);
     const normalize=v=>clean(v).toLowerCase().replace(/\s+/g,' ');
     const status=v=>{const x=clean(v).toUpperCase();return x==='CONCLUDED'||x==='CONCLUÍDO'||x==='CONCLUIDO'?'CONCLUDED':x.startsWith('PENDING')?'PENDING':x||'NO STATUS'};
-    const score=(x,type)=>!x?0:status(x.status)==='CONCLUDED'?scoring[type].concluded:status(x.status)==='PENDING'?scoring[type].pending:0;
     const validLink=u=>{try{return ['http:','https:'].includes(new URL(clean(u)).protocol)}catch{return false}};
     const dateKey=v=>{const t=clean(v);if(!t)return 0;const m=t.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);const d=m?Date.parse(`${m[3]}-${m[2]}-${m[1]}`):Date.parse(t);return Number.isFinite(d)?d:0};
     const latest=list=>[...list].sort((a,b)=>dateKey(b.creation)-dateKey(a.creation)||dateKey(b.updated)-dateKey(a.updated)||String(b.id).localeCompare(String(a.id),undefined,{numeric:true}))[0];
@@ -1237,11 +1347,11 @@ function renderContractManagement(){
     function draw(){if(token!==contractSummaryToken||!document.getElementById('cmRows'))return;
       const q=normalize(search.value);const filtered=groups.filter(g=>!q||normalize([g.supplier,g.supplierId,...types.map(t=>g[t]?.number||'')].join(' ')).includes(q));
       document.getElementById('cmCount').textContent=`${filtered.length} of ${groups.length} suppliers`;
-      body.innerHTML=filtered.length?filtered.map(g=>`<tr><td><span class="sid">${safe(g.supplierId||'—')}</span></td><td class="cm-supplier">${safe(g.supplier)}</td>${types.map(t=>`<td>${cell(g[t])}</td>`).join('')}<td class="cm-overall"><strong>${g.total}</strong><small>/ ${maxScore}</small><div class="cm-progress"><i style="width:${maxScore?Math.min(100,g.total/maxScore*100):0}%"></i></div></td></tr>`).join(''):'<tr><td colspan="7" class="cm-empty">No suppliers found.</td></tr>';
+      body.innerHTML=filtered.length?filtered.map(g=>`<tr><td><span class="sid">${safe(g.supplierId||'—')}</span></td><td class="cm-supplier">${safe(g.supplier)}</td>${types.map(t=>`<td>${cell(g[t])}</td>`).join('')}</tr>`).join(''):'<tr><td colspan="6" class="cm-empty">No suppliers found.</td></tr>';
     }
     function localNda(){try{const data=JSON.parse(localStorage.getItem('contractGeneralViewExtrasV2')||'{}');return Object.values(data||{}).flatMap(e=>(Array.isArray(e.nda)?e.nda:[]).map(x=>({...x,supplier:e.supplier}))).filter(x=>x.supplier)}catch{return []}}
-    async function load(){if(!client){body.innerHTML='<tr><td colspan="7" class="cm-empty">Supabase library unavailable.</td></tr>';return}
-      body.innerHTML='<tr><td colspan="7" class="cm-empty">Loading...</td></tr>';
+    async function load(){if(!client){body.innerHTML='<tr><td colspan="6" class="cm-empty">Supabase library unavailable.</td></tr>';return}
+      body.innerHTML='<tr><td colspan="6" class="cm-empty">Loading...</td></tr>';
       try{const results=await Promise.all(['comodato','fornecimento','tax_reform_addendum'].map(t=>client.from(t).select('*')));
         const failed=results.find(r=>r.error);if(failed)throw failed.error;if(token!==contractSummaryToken)return;
         const map=new Map();
@@ -1262,10 +1372,12 @@ function renderContractManagement(){
           const matched=map.get(normalize(master.supplier));
           return {...master,...Object.fromEntries(types.map(t=>[t,matched?latest(matched[t])||null:null]))};
         });
-        groups.forEach(g=>g.total=types.reduce((n,t)=>n+score(g[t],t),0));groups.sort((a,b)=>a.supplier.localeCompare(b.supplier,undefined,{numeric:true,sensitivity:'base'}));
-        const completed=groups.filter(g=>g.total===maxScore).length,avg=groups.length?Math.round(groups.reduce((n,g)=>n+g.total,0)/groups.length):0,concluded=groups.reduce((n,g)=>n+types.filter(t=>score(g[t],t)===scoring[t].concluded&&status(g[t]?.status)==='CONCLUDED').length,0),pending=groups.reduce((n,g)=>n+types.filter(t=>score(g[t],t)===scoring[t].pending&&status(g[t]?.status)==='PENDING').length,0);
-        kpis.innerHTML=`<div class="cm-kpi"><b>${groups.length}</b><span>Suppliers</span></div><div class="cm-kpi"><b>${concluded}</b><span>Concluded contracts</span></div><div class="cm-kpi"><b>${pending}</b><span>Pending contracts</span></div><div class="cm-kpi"><b>${avg}<small> / ${maxScore}</small></b><span>Average score</span></div><div class="cm-kpi"><b>${completed}</b><span>Suppliers at maximum score</span></div>`;draw();
-      }catch(e){console.error(e);body.innerHTML='<tr><td colspan="7" class="cm-empty">Unable to load contracts. Check Supabase access and permissions.</td></tr>';kpis.textContent='Contract indicators unavailable.'}
+        groups.sort((a,b)=>a.supplier.localeCompare(b.supplier,undefined,{numeric:true,sensitivity:'base'}));
+        const linked=groups.reduce((n,g)=>n+types.filter(t=>validLink(g[t]?.url)).length,0);
+        const concluded=groups.reduce((n,g)=>n+types.filter(t=>status(g[t]?.status)==='CONCLUDED').length,0);
+        const pending=groups.reduce((n,g)=>n+types.filter(t=>status(g[t]?.status)==='PENDING').length,0);
+        kpis.innerHTML=`<div class="cm-kpi"><b>${groups.length}</b><span>Suppliers</span></div><div class="cm-kpi"><b>${linked}</b><span>Linked documents</span></div><div class="cm-kpi"><b>${concluded}</b><span>Concluded contracts</span></div><div class="cm-kpi"><b>${pending}</b><span>Pending contracts</span></div>`;draw();
+      }catch(e){console.error(e);body.innerHTML='<tr><td colspan="6" class="cm-empty">Unable to load contracts. Check Supabase access and permissions.</td></tr>';kpis.textContent='Contract indicators unavailable.'}
     }
     search.addEventListener('input',draw);document.getElementById('cmRefresh').addEventListener('click',load);load();
   }
@@ -1287,29 +1399,50 @@ function renderOperational(key){const title=OP_NAMES[key],fields=OP_FIELDS[key],
 function opSaveInput(el){const id=el.dataset.opId,field=el.dataset.opField;if(!id||!field)return;const r={...opRecord(id),ratings:{...(opRecord(id).ratings||{})}};if(field.startsWith('rating:')){const k=field.slice(7);if(el.value)r.ratings[k]=Number(el.value);else delete r.ratings[k]}else{const text=el.value.trim();if(text==='')delete r[field];else{const n=Number(text);if(!Number.isFinite(n)||n<0||n>1e9){el.setCustomValidity('Enter a value from 0 to 1,000,000,000.');el.reportValidity();return}r[field]=n}}el.setCustomValidity('');operationalScores[id]=r;try{localStorage.setItem(OP_SCORE_KEY,JSON.stringify(operationalScores));document.getElementById('opSaveStatus').textContent='Saved · All menus and Dashboard updated'}catch(e){document.getElementById('opSaveStatus').textContent='Could not save in browser storage'}const tr=el.closest('tr'),key=state.tab.slice(3),result=tr?.querySelector('.op-result');if(result)result.innerHTML=opScoreCell(opScored(id).criteria[key].score);const list=opSupplierList(),evaluated=list.map(x=>opScored(x.id).criteria[key].score).filter(isNum),kpis=document.querySelectorAll('.op-kpis b');if(kpis[1])kpis[1].textContent=evaluated.length;if(kpis[2])kpis[2].textContent=evaluated.length?Math.round(mean(evaluated)):'—'}
 $('#view').addEventListener('change',e=>{if(e.target.matches('[data-op-id]'))opSaveInput(e.target)});
 $('#view').addEventListener('click',e=>{if(e.target.closest('#opGoDashboard'))go('dashboard')});
+// Development Assessment is qualitative, keyed by the Supplier Registration ID.
+const DEV_KEY='supplierManagement.developmentAssessment.v1';
+const DEV_FIELDS=[
+ {key:'software',label:'Software / CATIA V5',options:[['catia','CATIA V5'],['other','Other software'],['none','No software']]},
+ {key:'validation',label:'Validation capability',options:[['internal','Internal laboratory'],['partner','Partner laboratory'],['none','No laboratory']]},
+ {key:'improvement',label:'Product improvement / Cost-down',options:[['always','Always proposes improvements'],['rarely','Rarely proposes improvements'],['never','Never proposes improvements']]},
+ {key:'materials',label:'Raw material diversity',options:[['diverse','Wide material availability'],['limited','Limited material diversity']]}
+];
+let developmentAssessments=(()=>{try{const d=JSON.parse(localStorage.getItem(DEV_KEY)||'{}');return d&&typeof d==='object'&&!Array.isArray(d)?d:{}}catch{return {}}})();
+let devSearch='';
+function renderDevelopmentAssessment(){
+ const unique=new Map();state.records.forEach(r=>{const id=String(r.supplierId||'').trim();if(id&&!unique.has(id))unique.set(id,{id,name:r.fantasyName||r.name||id})});
+ const suppliers=[...unique.values()].sort((a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'}));
+ const rows=suppliers.filter(r=>!devSearch||`${r.id} ${r.name}`.toLowerCase().includes(devSearch.toLowerCase()));
+ const count=suppliers.filter(r=>DEV_FIELDS.every(f=>developmentAssessments[r.id]?.[f.key])).length;
+ const select=(r,f)=>`<select class="dev-select" data-dev-id="${esc(r.id)}" data-dev-field="${f.key}" aria-label="${esc(f.label)} for ${esc(r.name)}"><option value="">Not evaluated</option>${f.options.map(([value,label])=>`<option value="${value}" ${developmentAssessments[r.id]?.[f.key]===value?'selected':''}>${esc(label)}</option>`).join('')}</select>`;
+ $('#view').innerHTML=`<section class="dev-page"><div class="dev-heading"><div><h2>Development Assessment</h2><p>Supplier capabilities · Linked to Supplier Registration by Supplier ID</p></div><span class="dev-counter">${count} / ${suppliers.length} fully evaluated</span></div><div class="toolbar"><label class="search">${ICON.search}<input id="devSearch" type="search" placeholder="Search supplier or ID..." value="${esc(devSearch)}"></label><span class="muted" id="devSaveMessage" aria-live="polite">Assessments saved in this browser</span></div><div class="panel dev-panel"><div class="dev-table-wrap"><table class="dev-table"><thead><tr><th>Supplier ID</th><th>Fantasy Name</th>${DEV_FIELDS.map(f=>`<th>${esc(f.label)}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr><td><span class="sid">${esc(r.id)}</span></td><td class="dev-name">${esc(r.name)}</td>${DEV_FIELDS.map(f=>`<td>${select(r,f)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="6" class="cm-empty">${suppliers.length?'No suppliers match your search.':'Register suppliers in Supplier Registration first.'}</td></tr>`}</tbody></table></div></div><p class="dev-note">Assessment levels are qualitative and do not change the Dashboard ranking. Data is stored locally in this browser, not in Supabase.</p></section>`;
+}
+$('#view').addEventListener('input',e=>{if(state.tab==='development-assessment'&&e.target.id==='devSearch'){const pos=e.target.selectionStart;devSearch=e.target.value;renderDevelopmentAssessment();const input=document.getElementById('devSearch');input?.focus();try{input?.setSelectionRange(pos,pos)}catch{}}});
+$('#view').addEventListener('change',e=>{if(state.tab!=='development-assessment'||!e.target.matches('[data-dev-id]'))return;const id=e.target.dataset.devId,field=e.target.dataset.devField;developmentAssessments[id]={...(developmentAssessments[id]||{})};if(e.target.value)developmentAssessments[id][field]=e.target.value;else delete developmentAssessments[id][field];try{localStorage.setItem(DEV_KEY,JSON.stringify(developmentAssessments));renderDevelopmentAssessment();const m=document.getElementById('devSaveMessage');if(m)m.textContent='Assessment saved'}catch(err){toast('Could not save Development Assessment in browser storage.')}});
 const TABS = [
   { id: 'dashboard', label: 'Dashboard', icon: ICON.dash,  render: renderDashboard },
   { id: 'supplier-registration', label: 'Supplier Registration', icon: ICON.table, render: renderSuppliers },
   { id: 'financial-assessment', label: 'Financial Assessment', icon: ICON.document, render: renderFinancialAssessment },
   { id: 'contract-management', label: 'Contract Management', icon: ICON.document, render: renderContractManagement },
+  { id: 'development-assessment', label: 'Development Assessment', icon: ICON.shield, render: renderDevelopmentAssessment },
   ...OP_KEYS.map(key=>({id:'op-'+key,label:OP_NAMES[key],icon:ICON.table,render:()=>renderOperational(key)})),
   { id: 'settings',  label: 'Settings',  icon: ICON.gear,  render: renderSettings }
 ];
 
 const SUPPLIER_MANAGEMENT_TABS = ['dashboard','supplier-registration','financial-assessment','contract-management',...OP_KEYS.map(k=>'op-'+k)];
-function menuGroup(id,label,icon,items,active,emptyMessage='') {
-  const activeItem=items.find(t=>t.id===state.tab);
-  return `<div class="lateral-menu-group ${active?'active-group':''}" data-menu-group="${id}">
-    <div class="mother-menu-stack">
-      <button class="tab lateral-menu-trigger ${active?'active':''}" type="button" aria-expanded="false" data-group-trigger="${id}"><span class="group-label">${icon}<span>${label}</span></span><span class="group-chevron">›</span></button>
-      <div class="current-child-menu ${activeItem?'visible':''}" aria-live="polite">${activeItem?`<span class="current-child-line"></span><span class="current-child-name">${activeItem.label}</span>`:`<span class="current-child-placeholder"></span>`}</div>
-    </div>
-    <div class="lateral-submenu" data-group-panel="${id}" role="menu">${items.length?items.map(t=>`<button class="lateral-submenu-item ${t.id===state.tab?'active':''}" type="button" role="menuitem" data-tab="${t.id}">${t.icon}<span>${t.label}</span></button>`).join(''):`<div class="lateral-empty">${emptyMessage}</div>`}</div>
-  </div>`;
+function menuGroup(id,label,icon,items,active){
+ const selected=items.find(t=>t.id===state.tab);
+ return `<div class="lateral-menu-group ${active?'active-group':''}" data-menu-group="${id}"><button class="tab lateral-menu-trigger ${active?'active':''}" type="button" aria-expanded="false" aria-haspopup="true" data-group-trigger="${id}">${icon}<span class="nav-group-name">${label}${selected?`<small>${selected.label}</small>`:''}</span><span class="group-chevron">⌄</span></button><div class="lateral-submenu" data-group-panel="${id}" role="menu">${items.map(t=>`<button class="lateral-submenu-item ${t.id===state.tab?'active':''}" type="button" role="menuitem" data-tab="${t.id}">${t.icon}<span>${t.label}</span></button>`).join('')}</div></div>`;
 }
 function renderTabs(){
- const supplierItems=TABS.filter(t=>SUPPLIER_MANAGEMENT_TABS.includes(t.id)),settings=TABS.find(t=>t.id==='settings'),supplierActive=SUPPLIER_MANAGEMENT_TABS.includes(state.tab);
- $('#tabs').innerHTML=`${supplierItems.map(t=>`<button class="tab hub-direct-tab ${t.id===state.tab?'active':''}" type="button" data-tab="${t.id}">${t.icon}<span>${t.label}</span></button>`).join('')}${settings?`<button class="tab ${settings.id===state.tab?'active':''}" role="tab" data-tab="${settings.id}">${settings.icon}${settings.label}</button>`:''}`;
+ const direct=id=>{const t=TABS.find(x=>x.id===id);return `<button class="tab hub-direct-tab ${state.tab===id?'active':''}" type="button" data-tab="${id}">${t.icon}<span>${t.label}</span></button>`};
+ const group=(id,label,icon,ids)=>{const items=ids.map(x=>TABS.find(t=>t.id===x)).filter(Boolean);return menuGroup(id,label,icon,items,items.some(t=>t.id===state.tab))};
+ $('#tabs').innerHTML=direct('dashboard')+direct('supplier-registration')+
+ group('purchase','Purchase',ICON.price,['op-leadTime','op-volume','op-price','op-negotiation'])+
+ group('administration','Administration',ICON.document,['financial-assessment','contract-management'])+
+ group('quality','Quality',ICON.shield,['op-warranty'])+
+ group('development','Development',ICON.gear,['development-assessment'])+
+ direct('settings');
 }
 function go(id) {
   if (!TABS.some(t => t.id === id)) id = 'dashboard';
@@ -1452,12 +1585,19 @@ function renderDashboard() {
     const rank=topFive.findIndex(x=>x.supplierId===s.supplierId)+1;
     const rec=s.registration || supplierRegistrationById.get(s.supplierId);
     const finStatus=s.financialOverallStatus || 'Under Review';
-    return `<article class="podium-card podium-rank-${rank} ${rank<=3?'podium-winner':''}" style="--funnel-width:${Math.max(55,100-(rank-1)*5)}%;--tier-bg:${TIERS[s.tier].bg};--tier-ink:${TIERS[s.tier].ink}">
+    return `<article data-rank-supplier="${esc(s.supplierId)}" tabindex="0" class="podium-card podium-rank-${rank} ${rank<=3?'podium-winner':''}" style="--funnel-width:${Math.max(57,100-(rank-1)*5)}%;--tier-bg:${TIERS[s.tier].bg};--tier-ink:${TIERS[s.tier].ink};--rank-index:${rank-1}">
       <div class="podium-medal">${rank}</div>
       <div class="podium-name">${esc((rec&&rec.fantasyName)||s.name)}${newBadge(rec)}</div>
       <div class="podium-score">${fmt.score(s.overall)}<small>/100</small></div><div class="podium-source">Combined supplier score</div>
       <div class="podium-tier">${tierBadge(s.tier)}</div>
-      <div class="podium-tooltip"><strong>Department Status</strong><div><span>Financial Assessment</span><b>${esc(finStatus)}</b></div><div class="future-dept"><span>Purchase</span><b>Coming soon</b></div><div class="future-dept"><span>Development</span><b>Coming soon</b></div><div class="future-dept"><span>Quality</span><b>Coming soon</b></div></div>
+      <button type="button" class="podium-insight-trigger" aria-label="Show performance breakdown for ${esc(s.name)}" aria-pressed="false" title="Pin this supplier in the performance panel">◎ <span>Details</span></button>
+      <div class="podium-insight" role="region" aria-label="Performance distribution for ${esc(s.name)}">
+        <div class="insight-header"><div><small>SUPPLIER PERFORMANCE</small><strong>${esc(s.name)}</strong></div><span class="insight-overall">${fmt.score(s.overall)}<small>/100</small></span></div>
+        <div class="insight-radar">${radar([s])}</div>
+        <div class="insight-metrics">${CRITERIA.map(c=>{const v=s.criteria[c.key];return `<div class="insight-metric"><span>${esc(c.label)}</span><b>${isNum(v)?Math.round(v)+'/100':'Not rated'}</b><i><em style="width:${isNum(v)?clamp(v):0}%"></em></i></div>`}).join('')}</div>
+        <div class="insight-financial"><span>Financial Assessment</span><b>${esc(finStatus)}</b></div>
+        <p class="insight-note">Radar reflects available Purchase and Quality scores. Missing evaluations are not treated as measured performance.</p>
+      </div>
     </article>`;
   }).join('')}</div>`;
 
@@ -1504,11 +1644,12 @@ function renderDashboard() {
   const warChart = warrantyItems.slice().sort((a, b) => b.warrantyTotal - a.warrantyTotal).map(s =>
     `<div class="brow"><div class="bl" title="${esc(s.name)}">${esc(s.name)}</div><div class="stack"><div class="track"><i style="width:${s.warrantyTotal / wcMax * 100}%;background:#f0b8c2"></i></div><div class="sub" style="font-size:11px">${s.detractors.length ? 'Detractors: ' + s.detractors.map(w => esc(w.partNumber) + ' (' + w.cases + ')').join(' · ') : 'No warranty cases'}</div></div><div class="bv">${s.warrantyTotal} case${s.warrantyTotal === 1 ? '' : 's'}</div></div>`).join('');
 
-  $('#view').innerHTML = filter + `<div class="dashboard-theme-title"><span></span><h2>Overall Score</h2><span></span></div>` + cards + `
-    <div class="grid g-2-1 ranking-grid">
-      <div class="panel ranking-panel"><div class="panel-title-centered"><h3>Supplier Ranking</h3><label class="ranking-limit-control" for="rankingLimit">Show top <select id="rankingLimit" aria-label="Number of suppliers in ranking">${Array.from({length:10},(_,i)=>i+1).map(n=>`<option value="${n}" ${state.dash.rankingLimit===n?'selected':''}>${n}</option>`).join('')}</select> suppliers</label><p class="desc">Overall = 70% operational evaluation + 30% Financial Assessment when both are available; otherwise the available score is used.</p></div>${board}</div>
-      <div class="panel"><h3>Tier distribution</h3><p class="desc">All suppliers, regardless of the filter above</p>${donut(counts)}</div>
-    </div>
+  $('#view').innerHTML = filter + `<div class="dashboard-theme-title"><span></span><h2>Supplier Performance Overview</h2><span></span></div>` + cards + `
+    <section class="dashboard-rank-zone">
+      <div class="ranking-layout"><div class="ranking-panel"><div class="panel-title-centered"><h3>Supplier Ranking</h3><label class="ranking-limit-control" for="rankingLimit">Show top <select id="rankingLimit" aria-label="Number of suppliers in ranking">${Array.from({length:10},(_,i)=>i+1).map(n=>`<option value="${n}" ${state.dash.rankingLimit===n?'selected':''}>${n}</option>`).join('')}</select> suppliers</label><p class="desc">Overall = 70% operational evaluation + 30% Financial Assessment when both are available; otherwise the available score is used.</p></div>${board}</div>
+      <aside class="ranking-side-panel" id="rankingSidePanel" aria-live="polite"><div class="ranking-side-content"><div class="ranking-side-empty"><span>◎</span><strong>Supplier Performance</strong><p>Hover over a supplier in the ranking to view the radar chart, individual scores and Financial Assessment.</p></div></div></aside></div>
+      <div class="tier-mini"><h3>Tier distribution</h3>${donut(counts)}</div>
+    </section>
     <div class="grid g-2-1">
       <div class="panel"><h3>Supplier score comparison</h3><p class="desc">Live scores from Lead Time, Price, Volume, Negotiation and Warranty. Changes are reflected across menus.</p>${heat}</div>
       <div class="panel"><h3>Compare suppliers</h3><p class="desc">Pick up to 4 suppliers</p>${radarPanel}</div>
@@ -1519,8 +1660,73 @@ function renderDashboard() {
       <div class="panel"><h3>Volume fill rate</h3><p class="desc">Delivered ÷ agreed volume (marker = 100%)</p>${volChart || '<div class="empty">No data</div>'}</div>
       <div class="panel"><h3>Warranty comparison</h3><p class="desc">Cases by supplier and the part numbers with the most reported issues.</p>${warChart}</div>
     </div>`;
+    rankingPinnedSupplier=null;
+    requestAnimationFrame(initDashboardMotion);
 }
 
+// Stop the one-time entrance animation permanently after it completes.
+// Otherwise hover can disable it and mouseout can restart it from opacity: 0.
+$('#view').addEventListener('animationend',event=>{
+  if(event.animationName!=='podiumEntrance')return;
+  const card=event.target.closest('.supplier-podium .podium-card');
+  if(card)card.classList.add('motion-settled');
+});
+let dashboardMotionObserver=null;
+function initDashboardMotion(){
+  if(state.tab!=='dashboard')return;
+  if(dashboardMotionObserver){dashboardMotionObserver.disconnect();dashboardMotionObserver=null;}
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const elements=[...document.querySelectorAll('#view .cards,#view .dashboard-rank-zone,#view .dashboard-rank-zone .podium-card,#view .tier-mini,#view .grid:not(.ranking-grid) > .panel')];
+  if(reduced||!('IntersectionObserver' in window)){elements.forEach(el=>el.classList.add('motion-visible'));return;}
+  dashboardMotionObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('motion-visible');dashboardMotionObserver?.unobserve(entry.target);}});
+  },{threshold:.08,rootMargin:'0px 0px -25px 0px'});
+  elements.forEach(el=>{el.classList.add('motion-reveal');dashboardMotionObserver.observe(el)});
+}
+let rankingPinnedSupplier=null;
+function showRankingSide(card,force=false){
+  if(rankingPinnedSupplier&&!force)return;
+  const panel=document.querySelector('#rankingSidePanel .ranking-side-content');
+  const insight=card?.querySelector('.podium-insight');
+  if(!panel||!insight)return;
+  const supplier=card.dataset.rankSupplier;
+  if(panel.dataset.supplier===supplier&&!force)return;
+  panel.dataset.supplier=supplier;
+  panel.innerHTML=insight.innerHTML+(rankingPinnedSupplier?'<div class="ranking-pinned-notice">Pinned supplier · Click Unpin to resume hover preview</div>':'');
+  panel.classList.remove('ranking-side-enter');void panel.offsetWidth;panel.classList.add('ranking-side-enter');
+  document.querySelectorAll('.supplier-podium .podium-card').forEach(c=>c.classList.toggle('ranking-selected',c===card));
+}
+$('#view').addEventListener('mouseover',e=>{
+  if(state.tab!=='dashboard')return;
+  const card=e.target.closest('.supplier-podium .podium-card');
+  if(card)showRankingSide(card);
+});
+$('#view').addEventListener('focusin',e=>{
+  if(state.tab!=='dashboard')return;
+  const card=e.target.closest('.supplier-podium .podium-card');
+  if(card)showRankingSide(card);
+});
+$('#view').addEventListener('click',e=>{
+  if(state.tab!=='dashboard')return;
+  const trigger=e.target.closest('.podium-insight-trigger');
+  if(!trigger)return;
+  e.preventDefault();e.stopPropagation();
+  const card=trigger.closest('.podium-card');
+  const id=card.dataset.rankSupplier;
+  rankingPinnedSupplier=rankingPinnedSupplier===id?null:id;
+  document.querySelectorAll('.podium-insight-trigger').forEach(button=>{
+    const pinned=!!rankingPinnedSupplier&&button.closest('.podium-card')?.dataset.rankSupplier===rankingPinnedSupplier;
+    button.classList.toggle('is-pinned',pinned);
+    button.setAttribute('aria-pressed',String(pinned));
+    button.setAttribute('aria-label',pinned?'Unpin supplier performance':'Pin supplier performance');
+    button.innerHTML=pinned?'✓ <span>Unpin</span>':'◎ <span>Details</span>';
+  });
+  showRankingSide(card,true);
+  if(!rankingPinnedSupplier){const notice=document.querySelector('.ranking-pinned-notice');notice?.remove();}
+
+});
+document.addEventListener('click',e=>{if(e.target.closest('.podium-card'))return;document.querySelectorAll('.podium-card.insight-open').forEach(c=>{c.classList.remove('insight-open');c.querySelector('.podium-insight-trigger')?.setAttribute('aria-expanded','false')})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.podium-card.insight-open').forEach(c=>{c.classList.remove('insight-open');c.querySelector('.podium-insight-trigger')?.setAttribute('aria-expanded','false')})});
 $('#view').addEventListener('change',e=>{if(state.tab!=='dashboard'||e.target.id!=='rankingLimit')return;const n=Math.min(10,Math.max(1,Number(e.target.value)||5));state.dash.rankingLimit=n;localStorage.setItem('supplierRankingLimit',String(n));renderDashboard();});
 $('#view').addEventListener('click', e => {
   if (state.tab !== 'dashboard') return;
@@ -1972,15 +2178,6 @@ function renderSettings() {
         <div class="sec-title">Future data connection</div>
         <p class="desc" style="margin-top:8px">The app already separates the data layer from the interface. When you move it to GitHub and Supabase, connect the existing REST adapter to your Supabase API; the screens, calculations and XLSX workflow can remain the same.</p>
       </div>
-      <div class="panel cm-settings-panel">
-        <h3>Contract Management · Scoring</h3>
-        <p class="desc">Set the points awarded for the latest contract in each category. Missing contracts and other statuses receive zero. The maximum Overall Score is the sum of the CONCLUDED values.</p>
-        <table class="form-table cm-settings-table"><thead><tr><th>Contract category</th><th>CONCLUDED</th><th>PENDING</th></tr></thead><tbody>
-        ${[['tooling','Tooling Loan Agreement'],['supply','Supply'],['tax','Tax Reform'],['nda','NDA / Memorandum']].map(([key,label])=>`<tr><td>${label}</td><td><input class="num-in" type="number" min="0" max="100" step="1" data-cm-score="${key}.concluded" value="${contractScoreSettings()[key].concluded}" aria-label="${label} concluded points"></td><td><input class="num-in" type="number" min="0" max="100" step="1" data-cm-score="${key}.pending" value="${contractScoreSettings()[key].pending}" aria-label="${label} pending points"></td></tr>`).join('')}
-        </tbody></table>
-        <p class="desc" id="cmSettingsMax">Maximum score: ${Object.values(contractScoreSettings()).reduce((n,v)=>n+v.concluded,0)} points</p>
-        <div class="btn-row"><button type="button" class="btn btn-primary" id="cmSaveScoring">Save contract scoring</button><button type="button" class="btn btn-tonal" id="cmResetScoring">Restore contract defaults</button></div>
-      </div>
     </div>`;
 }
 
@@ -1993,27 +2190,6 @@ function readSettingsForm() {
   return normalizeSettings(raw);
 }
 
-$('#view').addEventListener('input', e=>{
-  if(state.tab!=='settings'||!e.target.matches('[data-cm-score]'))return;
-  const total=['tooling','supply','tax','nda'].reduce((n,t)=>n+(Number(document.querySelector(`[data-cm-score="${t}.concluded"]`)?.value)||0),0);
-  const label=document.getElementById('cmSettingsMax');if(label)label.textContent=`Maximum score: ${total} points`;
-});
-$('#view').addEventListener('click',e=>{
-  if(state.tab!=='settings')return;
-  if(e.target.closest('#cmResetScoring')){
-    localStorage.removeItem(CONTRACT_SCORE_KEY);renderSettings();toast('Contract scoring defaults restored.');return;
-  }
-  if(!e.target.closest('#cmSaveScoring'))return;
-  const next=JSON.parse(JSON.stringify(CONTRACT_SCORE_DEFAULTS));
-  for(const input of document.querySelectorAll('[data-cm-score]')){
-    const value=Number(input.value);
-    if(input.value.trim()===''||!Number.isInteger(value)||value<0||value>100){input.focus();toast('Enter a whole number from 0 to 100.');return;}
-    const [type,key]=input.dataset.cmScore.split('.');next[type][key]=value;
-  }
-  for(const type of Object.keys(next))if(next[type].pending>next[type].concluded){toast('PENDING points cannot exceed CONCLUDED points.');return;}
-  try{localStorage.setItem(CONTRACT_SCORE_KEY,JSON.stringify(next));renderSettings();toast('Contract scoring saved.');}
-  catch(error){toast('Unable to save contract scoring in browser storage.');}
-});
 $('#view').addEventListener('input', e => {
   if (state.tab !== 'settings' || !e.target.dataset.s || !e.target.dataset.s.startsWith('w.')) return;
   const t = sum(CRITERIA.map(c => toNum($(`[data-s="w.${c.key}"]`).value) || 0));
