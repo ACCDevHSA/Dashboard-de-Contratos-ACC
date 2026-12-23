@@ -2290,9 +2290,70 @@ function supplierImportMatrix(records = []) {
   })];
 }
 function exportXlsx() { downloadBlob('supplier-management.xlsx', makeXlsxWorkbook([{name:'Suppliers',rows:supplierExportMatrix()},{name:'RFQ',rows:rfqExportMatrix()}]), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); }
-function downloadTemplate() {
-  const example=[normalizeRecord({supplierId:'SUP-001',sapId:'',jdeId:'',fantasyName:'Example Supplier',name:'Example Supplier Legal Name Ltda.',taxId:'12.345.678/0001-95',contactName:'Contact Name',contactInfo:'contact@example.com',address:'Street, 100',city:'Sumare',milkRun:'Yes',status:'Active'})];
-  downloadBlob('supplier-registration-template.xlsx', makeXlsx(supplierImportMatrix(example), 'Supplier Registration'), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+function downloadTemplate() { bulkDownload(false); }
+
+const BULK_DEFS = [
+  {name:'Delivery', keys:['leadAgreed','leadActual','volAgreed','volActual'], ratings:['deliveryService','communication','actionPlan','manpowerPic','transportFreight'], group:'deliveryRatings'},
+  {name:'Purchase', keys:[], ratings:['rfq','fiscalErrors','communication','costReview','contract'], group:'purchaseRatings'},
+  {name:'Quality', keys:['warrantyCases'], ratings:['manpowerPic','communication','qav','actionPlan'], group:'qualityRatings'},
+  {name:'Development', keys:[], ratings:['knowHow','communication','vaVe','seppenControl','processSpec','specCompliance'], group:'developmentRatings'}
+];
+const BULK_FIN_KEYS=['source','negativeEquity','fgts','federalRevenue','serasaIssueCount','assessmentDate','balanceAssessed','score','status','followUp'];
+function bulkSheet(def,filled) {
+  const headers=['Supplier ID',...def.keys,...def.ratings];
+  const data=filled?opSupplierList().map(s=>{const r=opRecord(s.id),rt=r[def.group]||{};return [s.id,...def.keys.map(k=>r[k]??''),...def.ratings.map(k=>rt[k]??'')];}):[];
+  return {name:def.name,rows:[headers,...data]};
+}
+function bulkSheets(filled=false){
+  const suppliers=filled?supplierImportMatrix(state.records):[supplierImportHeaders];
+  const finance=filled?opSupplierList().map(s=>[s.id,...BULK_FIN_KEYS.map(k=>(financialAssessments[s.id]||{})[k]??'')]):[];
+  const settings=filled?Object.entries(state.settings).filter(([k,v])=>typeof v==='number'||typeof v==='string'||typeof v==='boolean').map(([k,v])=>[k,v]):[];
+  return [{name:'Suppliers',rows:suppliers},...BULK_DEFS.map(d=>bulkSheet(d,filled)),{name:'Financial Assessment',rows:[['Supplier ID',...BULK_FIN_KEYS],...finance]},{name:'Settings',rows:[['Setting','Value'],...settings]}];
+}
+function bulkDownload(filled){downloadBlob(filled?'supplier-platform-export.xlsx':'supplier-platform-template.xlsx',makeXlsxWorkbook(bulkSheets(filled)));}
+function bulkTable(rows,name,headers){
+  if(!rows.length)throw Error(name+' sheet is empty');
+  const actual=rows[0].map(v=>String(v??'').trim());
+  if(actual.join('|')!==headers.join('|'))throw Error(name+' columns do not match the template');
+  return rows.slice(1).filter(row=>row.some(v=>String(v??'').trim()!==''));
+}
+async function bulkImport(file){
+  const sheets=[];
+  for(let i=1;i<=7;i++)sheets.push(await readXlsx(file,i));
+  const base=bulkTable(sheets[0],'Suppliers',supplierImportHeaders);
+  const existing=new Map(state.records.map(r=>[r.supplierId,r]));
+  const ids=new Set();const updated=[];
+  for(const row of base){const id=String(row[0]??'').trim();if(!id)continue;if(ids.has(id))throw Error('Duplicate Supplier ID: '+id);ids.add(id);
+    const r={...(existing.get(id)||{}),supplierId:id,sapId:row[1]??'',jdeId:row[2]??'',fantasyName:row[3]??'',name:row[4]??'',taxId:row[5]??'',contactName:row[6]??'',contactInfo:row[7]??'',address:row[8]??'',city:row[9]??'',milkRun:row[10]??'',status:row[11]??''};
+    if(!r.name&&!r.fantasyName)throw Error('Missing supplier name for '+id);
+    updated.push(normalizeRecord(r));
+  }
+  if(!updated.length)throw Error('The Suppliers sheet must contain at least one supplier');
+  const operations=JSON.parse(JSON.stringify(operationalScores));
+  for(let i=0;i<BULK_DEFS.length;i++){
+    const d=BULK_DEFS[i],rows=bulkTable(sheets[i+1],d.name,['Supplier ID',...d.keys,...d.ratings]);const seen=new Set();
+    for(const row of rows){const id=String(row[0]??'').trim();if(!id)continue;if(!ids.has(id))throw Error(d.name+': unknown Supplier ID '+id);if(seen.has(id))throw Error(d.name+': duplicate '+id);seen.add(id);
+      const r={...(operations[id]||{})},ratings={...(r[d.group]||{})};
+      d.keys.forEach((k,j)=>{const raw=row[j+1];if(raw===''||raw===undefined){delete r[k];return;}const n=Number(raw);if(!Number.isFinite(n)||n<0)throw Error(d.name+': invalid '+k+' for '+id);r[k]=n;});
+      d.ratings.forEach((k,j)=>{const raw=row[1+d.keys.length+j];if(raw===''||raw===undefined){delete ratings[k];return;}const n=Number(raw);if(!Number.isInteger(n)||n<1||n>5)throw Error(d.name+': '+k+' must be 1-5 for '+id);ratings[k]=n;});
+      r[d.group]=ratings;operations[id]=r;
+    }
+  }
+  const finance={...financialAssessments};
+  for(const row of bulkTable(sheets[5],'Financial Assessment',['Supplier ID',...BULK_FIN_KEYS])){
+    const id=String(row[0]??'').trim();if(!id)continue;if(!ids.has(id))throw Error('Financial Assessment: unknown Supplier ID '+id);
+    const r={...(finance[id]||{})};BULK_FIN_KEYS.forEach((k,j)=>{if(row[j+1]!==undefined)r[k]=row[j+1];});finance[id]=r;
+  }
+  const settings=clone(state.settings);
+  for(const row of bulkTable(sheets[6],'Settings',['Setting','Value'])){const k=String(row[0]??'').trim();if(!k)continue;if(!(k in settings))throw Error('Unknown setting: '+k);if(typeof settings[k]==='object')throw Error('Complex settings must be edited in Settings: '+k);
+    const value=row[1];if(typeof settings[k]==='number'){const n=Number(value);if(!Number.isFinite(n))throw Error('Invalid setting: '+k);settings[k]=n;}else if(typeof settings[k]==='boolean')settings[k]=String(value).toLowerCase()==='true';else settings[k]=String(value??'');
+  }
+  if(!confirm('Import '+updated.length+' suppliers and update assessments, financial data and settings? Export a backup first.'))return;
+  state.records=await store.replaceAll(updated);
+  operationalScores=operations;localStorage.setItem(OP_SCORE_KEY,JSON.stringify(operations));
+  financialAssessments=finance;saveFinancialAssessments();
+  state.settings=normalizeSettings(settings);await store.saveSettings(state.settings);
+  renderSettings();toast('Bulk import completed: '+updated.length+' suppliers.');
 }
 async function unzipEntry(buffer, wanted) {
   const v = new DataView(buffer); let p = buffer.byteLength - 22;
@@ -2302,8 +2363,8 @@ async function unzipEntry(buffer, wanted) {
   for (let i = 0; i < count; i++) { if (v.getUint32(q, true) !== 0x02014b50) break; const method = v.getUint16(q + 10, true), size = v.getUint32(q + 20, true), nlen = v.getUint16(q + 28, true), xlen = v.getUint16(q + 30, true), clen = v.getUint16(q + 32, true), off = v.getUint32(q + 42, true), name = dec.decode(new Uint8Array(buffer, q + 46, nlen)); if (name === wanted) { const nl = v.getUint16(off + 26, true), xl = v.getUint16(off + 28, true), bytes = new Uint8Array(buffer, off + 30 + nl + xl, size); if (method === 0) return dec.decode(bytes); if (method === 8 && 'DecompressionStream' in window) return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text(); throw new Error('This XLSX compression format is not supported by this browser'); } q += 46 + nlen + xlen + clen; }
   throw new Error('The XLSX file does not contain a first worksheet');
 }
-async function readXlsx(file) {
-  const sheet = await unzipEntry(await file.arrayBuffer(), 'xl/worksheets/sheet1.xml'); const doc = new DOMParser().parseFromString(sheet, 'application/xml');
+async function readXlsx(file, sheetNumber = 1) {
+  const sheet = await unzipEntry(await file.arrayBuffer(), `xl/worksheets/sheet${sheetNumber}.xml`); const doc = new DOMParser().parseFromString(sheet, 'application/xml');
   const sharedText = await (async () => { try { const s = await unzipEntry(await file.arrayBuffer(), 'xl/sharedStrings.xml'); return Array.from(new DOMParser().parseFromString(s, 'application/xml').querySelectorAll('si')).map(n => n.textContent); } catch (_) { return []; } })();
   return Array.from(doc.querySelectorAll('sheetData > row')).map(row => Array.from(row.querySelectorAll('c')).reduce((out, c) => { const letter = (c.getAttribute('r') || 'A').replace(/\d/g, ''); let n = 0; for (const ch of letter) n = n * 26 + ch.charCodeAt(0) - 64; const raw = c.querySelector('v')?.textContent ?? c.querySelector('t')?.textContent ?? ''; out[n - 1] = c.getAttribute('t') === 's' ? (sharedText[Number(raw)] || '') : raw; return out; }, []));
 }
@@ -2437,6 +2498,9 @@ function renderSettings() {
         </dl>
         <div class="btn-row" style="margin-top:12px">
           <button class="btn btn-tonal" id="downloadTemplate">${ICON.down} Download XLSX template</button>
+          <button class="btn btn-tonal" id="bulkExport">${ICON.down} Export all data XLSX</button>
+          <button class="btn btn-tonal" id="bulkUpload">${ICON.up} Import all sheets XLSX</button>
+          <input type="file" id="bulkFile" accept=".xlsx" hidden>
           <button class="btn btn-tonal" id="importXlsx">${ICON.up} Upload XLSX</button>
           <input type="file" id="xlsxFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
           <button class="btn btn-tonal" id="loadSample">Load sample data</button>
@@ -2478,6 +2542,8 @@ $('#view').addEventListener('click', async e => {
     }
     if (id === 'resetSettings') { state.settings = clone(DEFAULT_SETTINGS); await store.saveSettings(state.settings); renderSettings(); toast('Defaults restored.'); }
     if (id === 'downloadTemplate') downloadTemplate();
+    if (id === 'bulkExport') bulkDownload(true);
+    if (id === 'bulkUpload') $('#bulkFile').click();
     if (id === 'importXlsx') $('#xlsxFile').click();
     if (id === 'loadSample') { if (!confirm('Replace all current records with the sample data?')) return; state.records = await store.replaceAll(SEED.map(normalizeRecord)); renderSettings(); toast('Sample data loaded.'); }
     if (id === 'clearAll') { if (!confirm('Delete ALL records? This cannot be undone.')) return; state.records = await store.replaceAll([]); state.sup.editing.clear(); renderSettings(); toast('All records cleared.'); }
@@ -2485,6 +2551,7 @@ $('#view').addEventListener('click', async e => {
 });
 
 $('#view').addEventListener('change', async e => {
+  if(e.target.id==='bulkFile' && e.target.files[0]){try{await bulkImport(e.target.files[0]);}catch(err){alert('Bulk import failed: '+err.message);}e.target.value='';return;}
   if (e.target.id !== 'xlsxFile' || !e.target.files[0]) return;
   try {
     const data = await importXlsx(e.target.files[0]);
