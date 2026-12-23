@@ -750,6 +750,96 @@
 .performance-pill{display:inline-block;padding:7px 10px;border-radius:8px;font-size:10px;font-weight:800;line-height:1.4;white-space:normal}
 .performance-pill.exceptional,.performance-summary-item.exceptional{background:#e7f8ef;color:#157b4d}.performance-pill.easy,.performance-summary-item.easy{background:#e9f5fc;color:#2376a4}.performance-pill.meets,.performance-summary-item.meets{background:#f4f3e8;color:#847317}.performance-pill.difficult,.performance-summary-item.difficult{background:#fff1e3;color:#b66b19}.performance-pill.fails,.performance-summary-item.fails{background:#fcebef;color:#ad1737}.performance-pill.unrated{background:#f1f3f7;color:#8190a5}
 .performance-summary{margin-bottom:18px}.performance-summary-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:15px}.performance-summary-item{padding:16px;border-radius:12px;min-height:85px}.performance-summary-item b{display:block;font-size:25px;margin-bottom:8px}.performance-summary-item span{font-size:10px;font-weight:800}@media(max-width:800px){.performance-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Funnel layout repair: reserve separate cells for score, classification and action */
+.dashboard-rank-zone .supplier-podium .podium-card,
+.supplier-podium .podium-card{grid-template-columns:46px minmax(100px,1fr) minmax(75px,90px) minmax(145px,205px)!important;column-gap:12px!important;row-gap:8px!important;padding:14px 98px 14px 16px!important;box-sizing:border-box!important;}
+.supplier-podium .podium-score{grid-column:3!important;grid-row:1!important;white-space:nowrap!important;text-align:right!important;min-width:0!important;font-size:21px!important;z-index:1}
+.supplier-podium .podium-tier{grid-column:4!important;grid-row:1!important;min-width:0!important;justify-content:flex-start!important;align-items:center!important;position:static!important;z-index:1}
+.supplier-podium .podium-tier .tier{display:inline-flex!important;white-space:normal!important;overflow-wrap:break-word!important;line-height:1.25!important;font-size:10px!important;font-weight:750!important;padding:7px 9px!important;max-width:100%!important;text-align:left!important;box-sizing:border-box!important}
+.supplier-podium .podium-tier .tier i{flex:0 0 7px}
+.supplier-podium .podium-name{grid-row:1!important;min-width:0!important}
+.dashboard-rank-zone .supplier-podium .podium-card .podium-insight-trigger{position:absolute!important;right:12px!important;top:50%!important;transform:translateY(-50%)!important;z-index:3!important}
+@media(max-width:900px){.dashboard-rank-zone .supplier-podium .podium-card,.supplier-podium .podium-card{grid-template-columns:36px minmax(85px,1fr) 75px!important;padding:12px 85px 12px 12px!important;gap:8px!important}.supplier-podium .podium-tier{grid-column:2/4!important;grid-row:2!important}.supplier-podium .podium-score{grid-column:3!important;grid-row:1!important;font-size:19px!important}.supplier-podium .podium-name{grid-column:2!important;grid-row:1!important}.supplier-podium .podium-medal{grid-row:1/3!important}}
+@media(max-width:520px){.dashboard-rank-zone .supplier-podium .podium-card,.supplier-podium .podium-card{grid-template-columns:30px minmax(0,1fr) 66px!important;padding:10px 56px 10px 9px!important;gap:6px!important}.supplier-podium .podium-score{font-size:17px!important}.supplier-podium .podium-tier .tier{font-size:9px!important}.dashboard-rank-zone .supplier-podium .podium-card .podium-insight-trigger{right:5px!important;padding:5px!important}}
+
+/* Classification distribution: same compact donut layout as the original tier widget */
+.dashboard-rank-zone .tier-mini{width:min(860px,100%)!important;min-height:134px!important;gap:22px!important;padding:16px 24px!important}
+.dashboard-rank-zone .tier-mini h3{font-size:14px!important;color:#60718b!important}
+.dashboard-rank-zone .tier-mini .donut-wrap{gap:18px!important;flex:1;min-width:0;justify-content:center!important}
+.dashboard-rank-zone .tier-mini .donut-legend{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px 20px!important;min-width:280px;max-width:470px}
+.dashboard-rank-zone .tier-mini .donut-legend div{display:flex!important;align-items:center!important;gap:7px!important;min-width:0;font-size:11px!important}
+.dashboard-rank-zone .tier-mini .donut-legend span{flex:1;min-width:0;line-height:1.25}
+.dashboard-rank-zone .tier-mini .donut-legend b{margin-left:auto;padding-left:8px!important}
+@media(max-width:650px){.dashboard-rank-zone .tier-mini{padding:14px!important}.dashboard-rank-zone .tier-mini .donut-wrap{flex-wrap:wrap!important}.dashboard-rank-zone .tier-mini .donut-legend{min-width:0;width:100%;grid-template-columns:1fr!important}}
+
+/* Dashboard: stack Compare suppliers directly below Supplier Performance */
+.dashboard-rank-zone .ranking-right-stack{display:flex;flex-direction:column;gap:16px;min-width:0;align-self:start}
+.dashboard-rank-zone .ranking-right-stack .ranking-side-panel{margin-top:0!important;width:100%;box-sizing:border-box}
+.dashboard-rank-zone .ranking-right-stack .ranking-compare-panel{margin:0!important;width:100%;min-width:0;box-sizing:border-box;padding:20px 22px;border:1px solid #dfe5ed;border-radius:18px;box-shadow:0 10px 28px rgba(31,41,55,.055)}
+.dashboard-rank-zone .ranking-compare-panel .donut-wrap,.dashboard-rank-zone .ranking-compare-panel svg{max-width:100%}
+@media(max-width:760px){.dashboard-rank-zone .ranking-right-stack{gap:12px}.dashboard-rank-zone .ranking-right-stack .ranking-compare-panel{padding:16px}}
+
+/* Compact Department Performance and Lead Time summary */
+.dept-performance-panel{padding:16px!important}
+.dept-performance-heading{margin-bottom:12px}
+.dept-performance-table{min-width:0;width:100%;table-layout:auto}
+.dept-performance-table th,.dept-performance-table td{padding:9px 10px!important}
+.dept-performance-table th:first-child{width:auto!important}
+.dept-performance-table th:last-child{width:auto}
+.dept-supplier{gap:7px}
+.dept-supplier-rank{width:auto;height:auto;min-width:16px;border-radius:0;background:transparent;color:#9b1732;font-size:12px}
+.dept-score{max-width:105px;min-width:75px}
+.dept-score-value{font-size:15px}
+.dept-track{margin-top:4px;height:4px}
+.dept-performance-table td{height:48px}
+.lead-average-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 18px}
+.lead-average-item{padding:14px;border:1px solid #e5eaf1;border-radius:12px;background:#f8fafc;min-width:0}
+.lead-average-item>span{display:block;font-size:11px;color:#66748d;margin-bottom:7px}
+.lead-average-item strong{font-size:24px;font-weight:800;color:#9d1230;line-height:1.1}
+.lead-average-item small{font-size:11px;color:#75839b;font-weight:500}
+@media(max-width:480px){.lead-average-grid{gap:7px}.lead-average-item{padding:10px}.lead-average-item strong{font-size:20px}}
+
+.dashboard-department-stack{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:18px}
+.dashboard-department-stack>.panel{width:100%;min-width:0}
+.dept-performance-table{width:100%!important;min-width:0!important;table-layout:auto!important}
+.dept-performance-table th,.dept-performance-table td{width:auto!important;white-space:normal}
+.dept-performance-table .dept-score{min-width:60px;max-width:130px}
+.activity-carousel{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:17px 22px;margin:10px 0 20px;box-shadow:0 5px 22px rgba(15,23,42,.04)}
+.activity-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.activity-head h3{margin:3px 0 0;font-size:18px;color:#19263b}.activity-eyebrow{font-size:10px;letter-spacing:1.4px;font-weight:800;color:#b10e2e}.activity-count{font-size:11px;color:#687790}
+.activity-stage{min-height:82px;display:flex;align-items:center}.activity-item{display:flex;align-items:center;gap:14px;width:100%}.activity-item[hidden]{display:none}.activity-item strong{font-size:14px;color:#23314a;font-weight:650;line-height:1.5;display:block}.activity-item small{font-size:11px;color:#8793a5;display:block;margin-top:4px}.activity-icon{flex:0 0 42px;height:42px;border-radius:13px;background:#eef2fa;color:#65728b;display:grid;place-items:center;font-size:23px;font-weight:800}.activity-icon.new,.activity-icon.up{background:#e6f7ee;color:#158657}.activity-icon.down{background:#fcebef;color:#b20f2e}
+.activity-controls{display:flex;justify-content:flex-end;align-items:center;gap:13px}.activity-controls button{width:31px;height:31px;border:1px solid #e0e5ed;background:#fff;border-radius:50%;color:#9d1230;cursor:pointer;font-size:22px}.activity-controls button:hover{background:#fcebef}.activity-controls span{font-size:11px;color:#7d8aa0}
+@media(max-width:600px){.activity-carousel{padding:14px}.activity-item strong{font-size:12px}.dept-performance-scroll{overflow-x:auto}.dept-performance-table{min-width:750px!important}}
+
+/* Broadcast-style continuous news ticker */
+.news-ticker{display:flex;align-items:center;gap:0;min-height:56px;background:#fff;border:1px solid #e2e6ef;border-radius:13px;overflow:hidden;margin:10px 0 20px;box-shadow:0 4px 18px rgba(15,23,42,.05)}
+.ticker-label{align-self:stretch;display:flex;align-items:center;gap:9px;flex:0 0 auto;padding:0 19px;background:#9d1230;color:white;font-size:11px;font-weight:800;letter-spacing:1.1px;white-space:nowrap;z-index:1}
+.ticker-live{height:7px;width:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.2)}
+.ticker-viewport{flex:1;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent)}
+.ticker-track{display:flex;width:max-content;animation:ticker-move var(--ticker-duration,30s) linear infinite;will-change:transform}
+.ticker-group{display:flex;align-items:center;flex:0 0 auto}
+.ticker-item{display:inline-flex;align-items:center;gap:11px;white-space:nowrap;padding:0 31px;font-size:13px;font-weight:650;color:#24334c}
+.ticker-item small{font-size:10px;color:#8b98ab;font-weight:500}
+.ticker-dot{width:6px;height:6px;border-radius:50%;background:#b20f2e;flex:0 0 auto}
+.ticker-count{padding:0 15px;white-space:nowrap;color:#7d899c;font-size:10px;border-left:1px solid #edf0f4}
+@keyframes ticker-move{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.news-ticker:hover .ticker-track,.news-ticker:focus-within .ticker-track{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}.ticker-viewport{overflow-x:auto}}
+@media(max-width:650px){.ticker-label{padding:0 10px;font-size:9px}.ticker-count{display:none}.ticker-item{font-size:12px;padding:0 20px}}
+
+.ticker-direction{display:inline-grid;place-items:center;flex:0 0 23px;width:23px;height:23px;border-radius:7px;font-size:16px;font-weight:900;background:#eef1f6;color:#64748b}
+.ticker-direction.up,.ticker-direction.new{background:#e3f5ea;color:#148454}
+.ticker-direction.down{background:#fce7eb;color:#b10f2e}
+.ticker-category-icon{display:inline-grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border-radius:7px;background:#eef0f8;color:#8e1430;font-size:16px;font-weight:800}
+
+/* News ticker: compact placement above ranking filters */
+.news-ticker{min-height:38px;height:38px;margin:0 0 10px;border-radius:9px}
+.ticker-label{padding:0 13px;gap:8px;font-size:10px;display:flex;align-items:center;justify-content:center}
+.ticker-live{display:block;flex:0 0 7px;width:7px;height:7px;margin:0;align-self:center;position:relative;top:0;background:#e21b42;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.ticker-item{font-size:12px;padding:0 20px;gap:8px}
+.ticker-direction{width:20px;height:20px;flex-basis:20px;font-size:14px}
+.ticker-category-icon{width:21px;height:21px;flex-basis:21px;font-size:14px}
+.ticker-count{font-size:10px;padding:0 11px}
 </style>
 <style id="mother-menu-ui">.tabs{overflow:visible!important;display:flex;align-items:flex-start;gap:4px}.lateral-menu-group{position:relative;display:inline-flex;align-items:flex-start}.mother-menu-stack{display:flex;flex-direction:column;min-width:196px}.lateral-menu-trigger{min-width:196px;justify-content:space-between}.group-label{display:inline-flex;align-items:center;gap:8px}.group-chevron{font-size:23px}.current-child-menu{display:flex;align-items:center;gap:7px;min-height:22px;margin:2px 10px 0 15px;color:var(--muted,#778197);font-size:11px;font-weight:700;white-space:nowrap}.current-child-menu.visible{color:var(--primary-ink,#8f0f1b)}.current-child-line{width:16px;height:1px;background:currentColor;position:relative}.current-child-line:before{content:"";position:absolute;left:0;top:-2px;width:5px;height:5px;border-radius:50%;background:currentColor}.current-child-name{max-width:158px;overflow:hidden;text-overflow:ellipsis}.current-child-placeholder{font-weight:500;font-style:italic}.lateral-submenu{display:none;position:absolute;left:calc(100% + 10px);top:0;z-index:10000;min-width:280px;padding:8px;background:var(--surface,#fff);border:1px solid var(--line,#e5e7eb);border-radius:12px;box-shadow:0 16px 38px #141c2d38}.lateral-menu-group.open .lateral-submenu{display:grid;gap:4px;animation:flyoutSide .2s ease}.lateral-submenu-item{display:flex;align-items:center;gap:10px;min-height:43px;padding:9px 12px;border:0;border-radius:9px;background:transparent;color:var(--muted);font:inherit;font-weight:700;text-align:left;cursor:pointer}.lateral-submenu-item:hover{background:var(--surface-2);transform:translateX(2px)}.lateral-submenu-item.active{background:var(--primary-soft);color:var(--primary-ink)}.lateral-empty{padding:14px 12px;color:var(--muted);font-size:12px}.icon-bounce{animation:iconBounce .52s cubic-bezier(.28,.84,.42,1)}@keyframes flyoutSide{from{opacity:0;transform:translateX(-9px)}to{opacity:1;transform:none}}@keyframes iconBounce{0%{transform:none}28%{transform:translateY(-7px) scale(1.12)}52%{transform:translateY(2px) scale(.96)}72%{transform:translateY(-3px) scale(1.04)}100%{transform:none}}@media(max-width:900px){.lateral-submenu{position:fixed;left:12px;right:12px;top:112px}.mother-menu-stack,.lateral-menu-trigger{min-width:170px}.current-child-name{max-width:132px}}</style><style id="hub-contract-summary-style">.hub-menu-label{padding:14px 13px 6px;font-size:10px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;opacity:.65}.hub-direct-tab{width:100%;display:flex!important;align-items:center;gap:9px;text-align:left!important}.hub-contract{color:#263449}.hub-contract-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}.hub-contract-head h2{margin:0;font-size:22px}.hub-contract-head p,.hub-contract-note{color:#64748b;font-size:12px}.hub-contract-open{display:inline-flex;padding:11px 15px;border-radius:9px;background:#253b65;color:white;text-decoration:none;font-size:12px;font-weight:750}.hub-contract-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.hub-contract-stats>div{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:15px}.hub-contract-stats b,.hub-contract-stats span{display:block}.hub-contract-stats b{font-size:24px;color:#a31a2b}.hub-contract-stats span{font-size:11px;color:#64748b}.hub-contract-toolbar{display:flex;gap:8px;margin-bottom:12px}.hub-contract-toolbar input{flex:1;min-width:0;padding:10px;border:1px solid #cbd5e1;border-radius:8px}.hub-contract-toolbar button{padding:9px 14px;border:1px solid #cbd5e1;border-radius:8px;background:white;cursor:pointer}.hub-contract-table-wrap{overflow:auto;border:1px solid #e2e8f0;border-radius:10px}.hub-contract-table{width:100%;border-collapse:collapse;min-width:670px;background:white}.hub-contract-table th{background:#293244;color:white;font-size:11px;text-align:left}.hub-contract-table th,.hub-contract-table td{padding:12px;border-bottom:1px solid #e2e8f0;vertical-align:top}.hub-contract-supplier{min-width:180px}.hub-contract-supplier small,.hub-contract-entry small{display:block;color:#64748b;font-size:11px;margin-top:4px}.hub-contract-expand{border:0;background:none;color:#263449;cursor:pointer;text-align:left;font-weight:750}.hub-contract-entry b{font-size:12px}.hub-contract-entry a{display:inline-block;margin-top:5px;font-size:11px;color:#2563eb}.hub-contract-empty{color:#94a3b8;font-size:11px}.hub-contract-details td{background:#f8fafc}.hub-contract-details td>div{display:inline-flex;vertical-align:top;flex-direction:column;gap:5px;margin:4px 25px 8px 0;font-size:11px}.hub-contract-details strong{color:#9d1d2b}.hub-contract-note{margin-top:12px}@media(max-width:720px){.hub-contract-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-contract-head{align-items:flex-start}}</style><style id="hub-compact-nav-expiration">.tabs{gap:3px!important;padding:0 16px!important;align-items:center!important;flex-wrap:nowrap;overflow-x:auto!important}.tabs .tab{height:37px!important;min-height:37px!important;padding:0 10px!important;gap:6px!important;font-size:12px!important;letter-spacing:0!important;flex:0 0 auto!important}.tabs .tab svg{width:16px!important;height:16px!important;flex:0 0 16px!important}.tabs .hub-menu-label{flex:0 0 auto!important;padding:0 9px 0 3px!important;font-size:9px!important;line-height:1.1!important;max-width:96px!important}.tabs .tab.active::after{left:9px!important;right:9px!important;height:2px!important}.tabs .icon-bounce{animation:iconBounce .52s cubic-bezier(.28,.84,.42,1)!important}.hub-contract-stats{grid-template-columns:repeat(6,minmax(0,1fr))!important}.hub-contract-stats>div{min-width:0;padding:13px!important}.hub-contract-stats b{font-size:22px!important}.hub-contract-stats span{font-size:10.5px!important}.hub-contract-alert.warning{background:#fffbeb!important;border-color:#fcd34d!important}.hub-contract-alert.warning b{color:#b45309!important}.hub-contract-alert.danger{background:#fff1f2!important;border-color:#fda4af!important}.hub-contract-alert.danger b{color:#be123c!important}.hub-contract-alert small{display:block;color:#64748b;font-size:9.5px;margin-top:4px}.hub-contract-subtitle{font-size:11px!important;margin-top:4px!important}.hub-contract-table{min-width:850px!important}.hub-contract-details[hidden]{display:none!important}@media(max-width:1200px){.hub-contract-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}}@media(max-width:650px){.hub-contract-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}.tabs .tab{padding:0 8px!important;font-size:11px!important}}</style><style id="nav-final-compact-fix">#tabs.tabs{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;padding:0 20px!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;min-height:43px!important;flex-wrap:nowrap!important}#tabs.tabs::-webkit-scrollbar{display:none!important}#tabs .hub-menu-label{display:none!important}#tabs .tab,#tabs .hub-direct-tab{box-sizing:border-box!important;display:inline-flex!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;height:36px!important;min-height:36px!important;margin:0!important;padding:0 12px!important;gap:7px!important;border-radius:7px 7px 0 0!important;font-size:12px!important;font-weight:700!important;letter-spacing:0!important;white-space:nowrap!important;line-height:1!important}#tabs .tab svg{width:16px!important;height:16px!important;flex:0 0 16px!important}#tabs .tab.active::after{left:9px!important;right:9px!important}#tabs .icon-bounce{animation:iconBounce .52s cubic-bezier(.28,.84,.42,1)!important}@media(max-width:640px){#tabs.tabs{padding:0 10px!important;gap:2px!important}#tabs .tab,#tabs .hub-direct-tab{font-size:11px!important;padding:0 9px!important}}</style><style id="ranking-limit-control-style">.ranking-panel .panel-title-centered{position:relative}.ranking-limit-control{display:inline-flex;align-items:center;gap:7px;margin:7px auto 10px;color:var(--text-soft);font-size:12px;font-weight:700}.ranking-limit-control select{width:58px;height:30px;padding:3px 7px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--text);font:inherit;cursor:pointer}.ranking-limit-control select:focus-visible{outline:2px solid var(--primary);outline-offset:2px}</style><style id="ranking-funnel-podium-v2">.supplier-podium{display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important;padding:34px 8px 12px!important;overflow:visible!important}.supplier-podium .podium-card{order:initial!important;width:var(--funnel-width)!important;max-width:900px!important;min-height:62px!important;grid-template-columns:42px minmax(100px,1fr) 90px 116px!important;gap:10px!important;padding:10px 15px!important;border-radius:11px!important;transition:transform .22s ease,box-shadow .22s ease!important}.supplier-podium .podium-card.podium-winner{position:relative;min-height:77px!important;border-width:2px!important;box-shadow:0 9px 24px rgba(15,23,42,.10)!important}.supplier-podium .podium-rank-1.podium-winner{border-color:#d6aa3b!important;background:linear-gradient(100deg,#fff9df,#fff 45%,#f6e3a3)!important;box-shadow:0 12px 30px rgba(166,120,22,.17)!important}.supplier-podium .podium-rank-2.podium-winner{border-color:#aeb9c9!important;background:linear-gradient(100deg,#f1f5f9,#fff 48%,#dce3ed)!important}.supplier-podium .podium-rank-3.podium-winner{border-color:#d6a47f!important;background:linear-gradient(100deg,#fff1e7,#fff 48%,#edd0b8)!important}.supplier-podium .podium-winner .podium-medal{width:35px!important;height:35px!important;display:grid!important;place-items:center!important;border-radius:50%!important;font-size:19px!important;font-weight:950!important;border:2px solid rgba(255,255,255,.9)!important;box-shadow:0 3px 9px rgba(15,23,42,.13)!important}.supplier-podium .podium-rank-1 .podium-medal{background:linear-gradient(135deg,#f7dc76,#b88617)!important;color:#593d08!important}.supplier-podium .podium-rank-2 .podium-medal{background:linear-gradient(135deg,#e5eaf1,#8c9aad)!important;color:#344256!important}.supplier-podium .podium-rank-3 .podium-medal{background:linear-gradient(135deg,#f0c29e,#b87343)!important;color:#5b2e16!important}.supplier-podium .podium-winner .podium-name{font-size:18px!important}.supplier-podium .podium-rank-1 .podium-name{font-size:19px!important}.supplier-podium .podium-winner .podium-score{font-size:25px!important}.supplier-podium .podium-card:hover{transform:translateY(-3px) scale(1.012)!important}.supplier-podium .podium-rank-4,.supplier-podium .podium-rank-5{min-height:60px!important}@media(max-width:800px){.supplier-podium{align-items:center!important;padding:22px 0 10px!important}.supplier-podium .podium-card{width:var(--funnel-width)!important;grid-template-columns:34px minmax(75px,1fr) 64px!important;gap:6px!important;padding:9px!important}.supplier-podium .podium-card .podium-tier{grid-column:2/4!important;grid-row:2!important}.supplier-podium .podium-winner .podium-name{font-size:14px!important}.supplier-podium .podium-winner .podium-score{font-size:19px!important}.supplier-podium .podium-winner .podium-medal{width:29px!important;height:29px!important;font-size:16px!important}}@media(max-width:520px){.supplier-podium .podium-card{width:max(78%,var(--funnel-width))!important;min-width:0!important}.supplier-podium .podium-name{font-size:12px!important}}</style><style id="operational-scorecard-style">.op-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:18px}.op-heading h2{font-size:23px;margin:0 0 5px}.op-heading p{font-size:12px;color:var(--text-soft);margin:0}.op-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}.op-kpis>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px}.op-kpis b{display:block;font-size:25px;color:var(--primary-ink)}.op-kpis span{font-size:12px;color:var(--text-soft)}.op-panel{padding:0!important;overflow:hidden}.op-panel-head{padding:20px 22px 12px}.op-panel-head h3{font-size:16px;font-weight:800}.op-panel-head p{font-size:12px;color:var(--text-soft);margin:6px 0}.op-table-wrap{overflow-x:auto}.op-table{width:100%;border-collapse:collapse;min-width:680px}.op-table th{background:#f4f6f9;color:#66738b;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:13px 16px}.op-table td{padding:11px 16px;border-top:1px solid #edf0f4;font-size:13px}.op-table tr:hover td{background:#fafbfd}.op-table td:first-child{min-width:190px}.op-table td:first-child small{display:block;color:#94a3b8;margin-top:3px;font-size:10px}.op-table .op-input{width:125px;min-width:0;max-width:none;padding:9px;border:1px solid #dbe1e8;border-radius:8px;background:#fff}.op-table .op-rating{width:160px;min-width:0;padding:9px;border:1px solid #dbe1e8;border-radius:8px;background:#fff}.op-score{display:inline-block;padding:8px 15px;border-radius:8px;min-width:60px;text-align:center;font-weight:800}.op-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:9px;padding:13px 20px;color:#64748b;font-size:11px;border-top:1px solid var(--line)}@media(max-width:680px){.op-kpis{gap:6px}.op-kpis>div{padding:11px}.op-kpis b{font-size:20px}.op-heading h2{font-size:20px}}</style><style id="contract-management-restructured">
 .cm-page{color:var(--text)}.cm-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}.cm-search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 14px;height:40px;min-width:240px;flex:1;max-width:420px;color:var(--text-soft)}.cm-search svg{width:18px}.cm-search input{border:0;outline:0;width:100%;font:inherit;min-width:0}.cm-full{text-decoration:none;white-space:nowrap}.cm-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.cm-kpi{padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:11px;box-shadow:var(--shadow-1)}.cm-kpi b{display:block;font-size:24px;color:var(--primary-ink)}.cm-kpi b small{font-size:12px;color:var(--text-soft)}.cm-kpi span{display:block;margin-top:4px;font-size:11px;color:var(--text-soft)}.cm-panel{padding:0!important;overflow:hidden}.cm-table-wrap{overflow:auto;max-height:calc(100vh - 300px);min-height:280px}.cm-table{border-collapse:separate;border-spacing:0;width:100%;min-width:1120px}.cm-table th{position:sticky;top:0;z-index:2;padding:14px 12px;background:#f5f6f8;color:#566173;text-align:left;font-size:11px;font-weight:750;border-bottom:1px solid var(--line)}.cm-table th small{display:block;margin-top:3px;font-size:10px;font-weight:500;color:#8992a3}.cm-table td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:middle;background:#fff}.cm-table tbody tr:hover td{background:#fafbfd}.cm-table th:first-child,.cm-table td:first-child{min-width:110px}.cm-table th:nth-child(2),.cm-table td:nth-child(2){min-width:175px}.cm-table th:nth-child(n+3):nth-child(-n+6){min-width:165px}.cm-supplier{font-weight:700}.cm-contract{display:flex;flex-direction:column;align-items:flex-start;gap:7px}.cm-contract>b{font-size:12px;overflow-wrap:anywhere}.cm-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.cm-status{padding:4px 7px;border-radius:6px;font-size:10px;font-weight:800;background:#f1f5f9;color:#64748b}.cm-status.done{background:#dff3e7;color:#26734d}.cm-status.pending{background:#fff1d6;color:#98600b}.cm-points{font-size:11px;color:#64748b;font-weight:700}.cm-doc{display:inline-flex;padding:5px 9px;border-radius:7px;background:var(--primary-soft);color:var(--primary-ink);font-size:11px;font-weight:700;text-decoration:none}.cm-doc:hover{text-decoration:underline}.cm-no-link,.cm-missing{font-size:11px;color:#94a3b8}.cm-missing small{display:block;margin-top:5px}.cm-overall{min-width:110px}.cm-overall strong{font-size:22px;color:var(--primary-ink)}.cm-overall small{font-size:11px;color:var(--text-soft);margin-left:4px}.cm-progress{height:6px;background:#edf0f4;border-radius:999px;margin-top:8px;overflow:hidden}.cm-progress i{display:block;height:100%;background:#c8102e;border-radius:999px}.cm-empty{text-align:center;color:var(--text-soft);padding:35px!important}.cm-footnote{font-size:11px;line-height:1.6;color:var(--text-soft);margin-top:12px}@media(max-width:1050px){.cm-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:650px){.cm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cm-toolbar .cm-search{max-width:none;flex-basis:100%}.cm-table-wrap{max-height:none}}
@@ -979,11 +1069,11 @@ const TIERS = {
 };
 
 Object.assign(TIERS,{
- exceptional:{label:'ATENDE COM QUALIDADE E VEL.',bg:'#e7f8ef',ink:'#157b4d',bar:'#28a36d'},
- easy:{label:'ATENDE COM FACILIDADE',bg:'#e9f5fc',ink:'#2376a4',bar:'#52a9d4'},
- meets:{label:'ATENDE',bg:'#f4f3e8',ink:'#847317',bar:'#c9b54d'},
- difficult:{label:'ATENDE C/ DIFICULDADE',bg:'#fff1e3',ink:'#b66b19',bar:'#e4a052'},
- fails:{label:'NÃO ATENDE',bg:'#fcebef',ink:'#ad1737',bar:'#d44962'}
+ exceptional:{label:'MEETS QUALITY & SPEED',bg:'#e7f8ef',ink:'#157b4d',bar:'#28a36d'},
+ easy:{label:'MEETS EASILY',bg:'#e9f5fc',ink:'#2376a4',bar:'#52a9d4'},
+ meets:{label:'MEETS',bg:'#f4f3e8',ink:'#847317',bar:'#c9b54d'},
+ difficult:{label:'MEETS WITH DIFFICULTY',bg:'#fff1e3',ink:'#b66b19',bar:'#e4a052'},
+ fails:{label:'DOES NOT MEET',bg:'#fcebef',ink:'#ad1737',bar:'#d44962'}
 });
 const DEFAULT_SETTINGS = {
   weights: { leadTime: 25, price: 25, volume: 15, negotiation: 15, warranty: 20 },
@@ -1599,22 +1689,11 @@ document.addEventListener('click',e=>{if(!e.target.closest('#tabs'))closeMenuGro
    9. DASHBOARD
    ===================================================================== */
 function donut(counts) {
-  const keys = ['gold', 'silver', 'bronze', 'review', 'none'].filter(k => counts[k] > 0);
-  const total = sum(keys.map(k => counts[k])), r = 62, C = 2 * Math.PI * r;
-  let off = 0;
-  const segs = keys.map(k => {
-    const len = counts[k] / total * C;
-    const s = `<circle cx="80" cy="80" r="${r}" fill="none" stroke="${TIERS[k].bar}" stroke-width="22" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-off}" transform="rotate(-90 80 80)"/>`;
-    off += len; return s;
-  }).join('');
-  return `<div class="donut-wrap">
-    <svg width="170" height="170" viewBox="0 0 160 160">
-      <circle cx="80" cy="80" r="${r}" fill="none" stroke="#f0eef7" stroke-width="22"/>${segs}
-      <text x="80" y="82" text-anchor="middle" font-size="28" font-weight="500" fill="#3b3a4a">${total}</text>
-      <text x="80" y="100" text-anchor="middle" font-size="11" fill="#7d7b8f">suppliers</text>
-    </svg>
-    <div class="donut-legend">${['gold', 'silver', 'bronze', 'review', 'none'].filter(k => counts[k] > 0 || k !== 'none').map(k => `<div><i style="background:${TIERS[k].bar}"></i>${TIERS[k].label}<b>${counts[k] || 0}</b></div>`).join('')}</div>
-  </div>`;
+  const keys=['exceptional','easy','meets','difficult','fails'];
+  const total=keys.reduce((a,k)=>a+(counts[k]||0),0),r=62,C=2*Math.PI*r;
+  let offset=0;
+  const segments=keys.map(k=>{const length=total?(counts[k]||0)/total*C:0;const circle=length?`<circle cx="80" cy="80" r="${r}" fill="none" stroke="${TIERS[k].bar}" stroke-width="22" stroke-dasharray="${length} ${C-length}" stroke-dashoffset="${-offset}" transform="rotate(-90 80 80)"/>`:'';offset+=length;return circle}).join('');
+  return `<div class="donut-wrap"><svg width="170" height="170" viewBox="0 0 160 160" role="img" aria-label="${total} suppliers by classification"><circle cx="80" cy="80" r="${r}" fill="none" stroke="#f0eef7" stroke-width="22"/>${segments}<text x="80" y="82" text-anchor="middle" font-size="28" font-weight="600" fill="#3b3a4a">${total}</text><text x="80" y="100" text-anchor="middle" font-size="11" fill="#7d7b8f">suppliers</text></svg><div class="donut-legend">${keys.map(k=>`<div><i style="background:${TIERS[k].bar}"></i><span>${TIERS[k].label}</span><b>${counts[k]||0}</b></div>`).join('')}</div></div>`;
 }
 
 const RADAR_COLORS = ['#8e9aea', '#ee9c9c', '#6fc39c', '#efbf5f'];
@@ -1638,11 +1717,47 @@ function radar(sel) {
 }
 
 let dashboardCompareSuppliers=[];
-const PERFORMANCE_LABELS=['ATENDE COM QUALIDADE E VEL.','ATENDE COM FACILIDADE','ATENDE','ATENDE C/ DIFICULDADE','NÃO ATENDE'];
+const PERFORMANCE_LABELS=['MEETS QUALITY & SPEED','MEETS EASILY','MEETS','MEETS WITH DIFFICULTY','DOES NOT MEET'];
 const PERFORMANCE_KEYS=['exceptional','easy','meets','difficult','fails'];
 function performanceClass(score){if(!isNum(score))return {label:'Not rated',key:'unrated',index:-1};const bands=state.settings.performanceBands||[95,85,70,50];const i=bands.findIndex(b=>score>=b);const index=i<0?4:i;return {label:PERFORMANCE_LABELS[index],key:PERFORMANCE_KEYS[index],index};}
 function departmentOverall(values){const weights=state.settings.departmentWeights||{};let total=0,weighted=0;for(const [key,score] of Object.entries(values)){const w=Math.max(0,Number(weights[key]??20));if(isNum(score)&&w>0){total+=w;weighted+=score*w}}return total?weighted/total:null;}
 function supplierDepartmentScores(id,financialScore){const d=opScored(id).criteria;return {delivery:d.leadTime.score,purchase:d.price.score,quality:d.warranty.score,development:developmentScore(id),financial:financialScore};}
+const ACTIVITY_KEY='supplier_platform_activity_v1';
+let activitySlide=0;
+function renderActivityCarousel(all){
+  const now=Date.now();
+  const snapshot=all.map((s,i)=>({id:s.supplierId,name:s.name,rank:i+1,score:isNum(s.overall)?Math.round(s.overall*10)/10:null,
+    departments:(()=>{const d=supplierDepartmentScores(s.supplierId,s.financialScore);return Object.fromEntries(Object.entries(d).map(([k,v])=>[k,isNum(v)?Math.round(v*10)/10:null]));})()}));
+  let prior=null, events=[];
+  try {const stored=JSON.parse(localStorage.getItem(ACTIVITY_KEY)||'null');if(stored&&Array.isArray(stored.snapshot)){prior=stored.snapshot;events=Array.isArray(stored.events)?stored.events:[];}}catch(e){}
+  if(prior){
+    const old=new Map(prior.map(x=>[x.id,x]));
+    snapshot.forEach(x=>{
+      const p=old.get(x.id);
+      if(!p)events.unshift({time:now,text:x.name+' was added to Supplier Registration.',kind:'new',category:'registration'});
+      else {
+        if(x.score!==null&&p.score!==null&&Math.abs(x.score-p.score)>=0.1){const diff=x.score-p.score;events.unshift({time:now,text:x.name+' '+(diff>0?'gained ':'lost ')+Math.abs(Math.round(diff*10)/10)+' points in overall performance.',kind:diff>0?'up':'down',category:'overall'});}
+        if(p.departments){
+          const labels={delivery:'Delivery',purchase:'Purchase',quality:'Quality',development:'Development',financial:'Financial Assessment'};
+          Object.entries(x.departments||{}).forEach(([key,value])=>{
+            const before=p.departments[key];
+            if(!labels[key]||value===null||!isNum(before)||Math.abs(value-before)<0.1)return;
+            const change=Math.round((value-before)*10)/10;
+            events.unshift({time:now,text:x.name+' '+(change>0?'gained ':'lost ')+Math.abs(change)+' points in '+labels[key]+'.',kind:change>0?'up':'down',category:key});
+          });
+        }
+        if(x.rank<p.rank)events.unshift({time:now,text:x.name+' moved up from #'+p.rank+' to #'+x.rank+' in the supplier ranking.',kind:'up',category:'ranking'});
+      }
+    });
+  }
+  events=events.slice(0,30);
+  try{localStorage.setItem(ACTIVITY_KEY,JSON.stringify({snapshot,events}));}catch(e){}
+  const items=events.length?events:[{time:now,text:'Activity tracking is ready. New suppliers and ranking changes will appear here.',kind:'info'}];
+  activitySlide=Math.min(activitySlide,items.length-1);
+  const tickerIcons={registration:'✚',ranking:'▥',overall:'★',delivery:'▣',purchase:'$',quality:'✓',development:'⚙',financial:'▤'};
+  const tickerItems=items.map(e=>`<span class="ticker-item"><span class="ticker-direction ${e.kind||'info'}">${e.kind==='up'?'↑':e.kind==='down'?'↓':e.kind==='new'?'+':'•'}</span><span>${esc(e.text)}</span><span class="ticker-category-icon" title="${esc(e.category||'Platform activity')}" aria-label="${esc(e.category||'Platform activity')}">${tickerIcons[e.category]||'●'}</span><small>${events.length?new Date(e.time).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}):''}</small></span>`).join('');
+  return `<section class="news-ticker" aria-label="Supplier activity news"><span class="ticker-label"><span class="ticker-live"></span> NEWS</span><div class="ticker-viewport" aria-label="Latest supplier updates"><div class="ticker-track" style="--ticker-duration:${Math.max(18,items.length*11)}s"><div class="ticker-group">${tickerItems}</div><div class="ticker-group" aria-hidden="true">${tickerItems}</div></div></div><span class="ticker-count">${events.length} updates</span></section>`;
+}
 function renderDashboard() {
   const S = state.settings;
   // Supplier Registration is the dashboard master list. Supplier ID is the only pivot key.
@@ -1704,21 +1819,13 @@ function renderDashboard() {
   const vA = sum(sups.map(s => s.volAgreedSum)), vR = sum(sups.map(s => s.volActualSum));
   const cases = sum(sups.map(s => Number(opRecord(s.supplierId).warrantyCases)||0));
   const top = scored[0];
-  const cards = `
-    <section class="cards">
-      <div class="card"><div class="ico i1">${ICON.people}</div><div><div class="lbl">Suppliers</div><div class="val">${sups.length}</div><div class="sub">${sum(sups.map(s => s.contracts))} contracts</div></div></div>
-      <div class="card"><div class="ico i5">${ICON.trophy}</div><div><div class="lbl">Average overall score</div><div class="val">${fmt.score(avgScore)}<span class="muted" style="font-size:13px"> / 100</span></div><div class="sub">${top ? 'Top: ' + esc(top.name) : '&nbsp;'}</div></div></div>
-      <div class="card"><div class="ico i2">${ICON.clock}</div><div><div class="lbl">On-time contracts</div><div class="val">${otBase ? fmt.pct(otOk / otBase * 100, 0) : '—'}</div><div class="sub">${otOk} of ${otBase} on or before lead time</div></div></div>
-      <div class="card"><div class="ico i3">${ICON.price}</div><div><div class="lbl">Average price variance</div><div class="val">${fmt.spct(avgPv)}</div><div class="sub">vs. agreed price</div></div></div>
-      <div class="card"><div class="ico i4">${ICON.box}</div><div><div class="lbl">Volume fill rate</div><div class="val">${vA ? fmt.pct(vR / vA * 100, 1) : '—'}</div><div class="sub">${fmt.int(vR)} of ${fmt.int(vA)} units</div></div></div>
-      <div class="card"><div class="ico i6">${ICON.shield}</div><div><div class="lbl">Warranty cases</div><div class="val">${fmt.int(cases)}</div><div class="sub">total across suppliers</div></div></div>
-    </section>`;
+  const cards = renderActivityCarousel(all);
 
   // Tier filter
   const chip = (k, label, n) => `<button class="fchip ${state.dash.tier === k ? 'on' : ''}" data-tier="${k}">${label}<span class="n">${n}</span></button>`;
   const filter = `<div class="toolbar"><div class="chips">${chip('all', 'All', all.length)}${['exceptional','easy','meets','difficult','fails'].map(k => chip(k, TIERS[k].label, counts[k])).join('')}</div></div>`;
 
-  if (!sups.length) { $('#view').innerHTML = filter + cards + '<div class="panel empty">No suppliers in this tier.</div>'; return; }
+  if (!sups.length) { $('#view').innerHTML = cards + filter + '<div class="panel empty">No suppliers in this tier.</div>'; return; }
 
   // Top 5 podium with department-level status tooltip
   const topFive = scored.slice(0,state.dash.rankingLimit);
@@ -1769,7 +1876,7 @@ function renderDashboard() {
       return `<div class="brow"><div class="bl" title="${esc(s.name)}">${esc(s.name)}</div><div class="stack">
         <div class="bar" style="width:${s.leadAgreedAvg / ltMax * 100}%;background:#d9d6ea"></div>
         <div class="bar" style="width:${s.leadActualAvg / ltMax * 100}%;background:${late ? '#eeb0b0' : '#8fd0b0'}"></div></div>
-        <div class="bv">${fmt.int(s.leadAgreedAvg)} → ${fmt.int(s.leadActualAvg)} d<br>${d === 0 ? 'on time' : (d > 0 ? '+' : '−') + fmt.int(Math.abs(d)) + ' d'}</div></div>`; }).join('');
+        <div class="bv">${Math.round(s.leadAgreedAvg).toLocaleString()} → ${Math.round(s.leadActualAvg).toLocaleString()} d<br>${d === 0 ? 'on time' : (d > 0 ? '+' : '−') + Math.round(Math.abs(d)).toLocaleString() + ' d'}</div></div>`; }).join('');
 
   // Price variance (diverging)
   const pvItems = sups.filter(s => isNum(s.priceVarPct));
@@ -1790,22 +1897,25 @@ function renderDashboard() {
   const warChart = warrantyItems.slice().sort((a, b) => b.warrantyTotal - a.warrantyTotal).map(s =>
     `<div class="brow"><div class="bl" title="${esc(s.name)}">${esc(s.name)}</div><div class="stack"><div class="track"><i style="width:${s.warrantyTotal / wcMax * 100}%;background:#f0b8c2"></i></div><div class="sub" style="font-size:11px">${s.detractors.length ? 'Detractors: ' + s.detractors.map(w => esc(w.partNumber) + ' (' + w.cases + ')').join(' · ') : 'No warranty cases'}</div></div><div class="bv">${s.warrantyTotal} case${s.warrantyTotal === 1 ? '' : 's'}</div></div>`).join('');
 
-  $('#view').innerHTML = filter + `<div class="dashboard-theme-title"><span></span><h2>Supplier Performance Overview</h2><span></span></div>` + cards + `
+  $('#view').innerHTML = cards + filter + `<div class="dashboard-theme-title"><span></span><h2>Supplier Performance Overview</h2><span></span></div>` + `
     <section class="dashboard-rank-zone">
       <div class="ranking-layout"><div class="ranking-panel"><div class="panel-title-centered"><h3>Supplier Ranking</h3><label class="ranking-limit-control" for="rankingLimit">Show top <select id="rankingLimit" aria-label="Number of suppliers in ranking">${Array.from({length:10},(_,i)=>i+1).map(n=>`<option value="${n}" ${state.dash.rankingLimit===n?'selected':''}>${n}</option>`).join('')}</select> suppliers</label><p class="desc">Overall = 70% operational evaluation + 30% Financial Assessment when both are available; otherwise the available score is used.</p></div>${board}</div>
-      <aside class="ranking-side-panel" id="rankingSidePanel" aria-live="polite"><div class="ranking-side-content"><div class="ranking-side-empty"><span>◎</span><strong>Supplier Performance</strong><p>Hover over a supplier in the ranking to view the radar chart, individual scores and Financial Assessment.</p></div></div></aside></div>
-      <div class="tier-mini"><h3>Tier distribution</h3>${donut(counts)}</div>
+<div class="ranking-right-stack">      <aside class="ranking-side-panel" id="rankingSidePanel" aria-live="polite"><div class="ranking-side-content"><div class="ranking-side-empty"><span>◎</span><strong>Supplier Performance</strong><p>Hover over a supplier in the ranking to view the radar chart, individual scores and Financial Assessment.</p></div></div></aside><div class="panel ranking-compare-panel"><h3>Compare suppliers</h3><p class="desc">Pick up to 4 suppliers</p>${radarPanel}</div></div></div>
+      <div class="tier-mini"><h3>Supplier classification</h3>${donut(counts)}</div>
     </section>
-    <div class="grid g-2-1">
+    <div class="grid dashboard-department-stack">
       <div class="panel dept-performance-panel" style="margin-bottom:18px">
-        <div class="dept-performance-heading"><div><div class="dept-eyebrow">SUPPLIER INTELLIGENCE</div><h3>Department performance</h3><p class="desc">Live scores by menu, linked by Supplier ID. Overall ranking also includes Financial Assessment when available.</p></div><span class="dept-live"><span class="dept-live-dot"></span> Live evaluation</span></div>
-        <div class="dept-performance-scroll"><table class="dept-performance-table"><thead><tr><th>Supplier</th><th><span class="dept-head-label">DELIVERY</span><span class="dept-head-sub">Lead Time &amp; Volume</span></th><th><span class="dept-head-label">PURCHASE</span><span class="dept-head-sub">Price &amp; Negotiation</span></th><th><span class="dept-head-label">QUALITY</span><span class="dept-head-sub">Warranty</span></th><th><span class="dept-head-label">DEVELOPMENT</span><span class="dept-head-sub">Development Assessment</span></th><th><span class="dept-head-label">OVERALL</span><span class="dept-head-sub">Weighted performance</span></th><th>Classification</th></tr></thead><tbody>${all.map((x,i)=>{const d=opScored(x.supplierId).criteria;const dev=developmentScore(x.supplierId);const scoreCell=v=>{if(!isNum(v))return '<div class="dept-unrated">Not rated<span class="dept-track"><span style="width:0%"></span></span></div>';const n=Math.max(0,Math.min(100,v));const tone=n>=80?'high':n>=60?'medium':'low';return `<div class="dept-score ${tone}"><span class="dept-score-value">${v.toFixed(1)}<small>%</small></span><span class="dept-track"><span style="width:${n}%"></span></span></div>`};return `<tr><td><div class="dept-supplier"><span class="dept-supplier-rank">${String(i+1).padStart(2,'0')}</span><div><strong>${esc(x.name)}</strong><small>${esc(x.supplierId)}</small></div></div></td><td>${scoreCell(d.leadTime.score)}</td><td>${scoreCell(d.price.score)}</td><td>${scoreCell(d.warranty.score)}</td><td>${scoreCell(dev)}</td><td>${scoreCell(departmentOverall(supplierDepartmentScores(x.supplierId,x.financialScore)))}</td><td><span class="performance-pill ${performanceClass(departmentOverall(supplierDepartmentScores(x.supplierId,x.financialScore))).key}">${performanceClass(departmentOverall(supplierDepartmentScores(x.supplierId,x.financialScore))).label}</span></td></tr>`}).join('')}</tbody></table></div>
-      </div><div class="panel performance-summary"><h3>Supplier classification</h3><p class="desc">Distribution based on weighted overall performance. Thresholds and weights are configurable in Settings.</p><div class="performance-summary-grid">${PERFORMANCE_LABELS.map((label,i)=>{const count=all.filter(x=>performanceClass(departmentOverall(supplierDepartmentScores(x.supplierId,x.financialScore))).index===i).length;return `<div class="performance-summary-item ${PERFORMANCE_KEYS[i]}"><b>${count}</b><span>${label}</span></div>`}).join('')}</div></div><div class="panel"><h3>Supplier score comparison</h3><p class="desc">Live department scores from Delivery, Purchase, Quality and Development. Changes are reflected across menus.</p>${heat}</div>
-      <div class="panel"><h3>Compare suppliers</h3><p class="desc">Pick up to 4 suppliers</p>${radarPanel}</div>
+        <div class="dept-performance-heading"><div><div class="dept-eyebrow">SUPPLIER INTELLIGENCE</div><h3>Department performance</h3></div><span class="dept-live"><span class="dept-live-dot"></span> Live evaluation</span></div>
+        <div class="dept-performance-scroll"><table class="dept-performance-table"><thead><tr><th>Supplier</th><th><span class="dept-head-label">DELIVERY</span><span class="dept-head-sub">Lead Time &amp; Volume</span></th><th><span class="dept-head-label">PURCHASE</span><span class="dept-head-sub">Price &amp; Negotiation</span></th><th><span class="dept-head-label">QUALITY</span><span class="dept-head-sub">Warranty</span></th><th><span class="dept-head-label">DEVELOPMENT</span><span class="dept-head-sub">Development Assessment</span></th><th><span class="dept-head-label">OVERALL</span><span class="dept-head-sub">Weighted performance</span></th><th>Classification</th></tr></thead><tbody>${all.map((x,i)=>{const d=opScored(x.supplierId).criteria;const dev=developmentScore(x.supplierId);const scoreCell=v=>{if(!isNum(v))return '<div class="dept-unrated">Not rated<span class="dept-track"><span style="width:0%"></span></span></div>';const n=Math.max(0,Math.min(100,v));const tone=n>=80?'high':n>=60?'medium':'low';return `<div class="dept-score ${tone}"><span class="dept-score-value">${Math.round(v)}<small>%</small></span><span class="dept-track"><span style="width:${n}%"></span></span></div>`};return `<tr><td><div class="dept-supplier"><span class="dept-supplier-rank">${i+1}</span><div><strong>${esc(x.name)}</strong><small>${esc(x.supplierId)}</small></div></div></td><td>${scoreCell(d.leadTime.score)}</td><td>${scoreCell(d.price.score)}</td><td>${scoreCell(d.warranty.score)}</td><td>${scoreCell(dev)}</td><td>${scoreCell(departmentOverall(supplierDepartmentScores(x.supplierId,x.financialScore)))}</td><td><span class="performance-pill ${performanceClass(departmentOverall(supplierDepartmentScores(x.supplierId,x.financialScore))).key}">${performanceClass(departmentOverall(supplierDepartmentScores(x.supplierId,x.financialScore))).label}</span></td></tr>`}).join('')}</tbody></table></div>
+      </div><div class="panel"><h3>Supplier score comparison</h3>${heat}</div>
     </div>
     <div class="grid g-auto">
-      <div class="panel"><h3>Lead time</h3><p class="desc">Average agreed vs. actual days</p>${leadChart || '<div class="empty">No data</div>'}</div>
-      <div class="panel"><h3>Price variance</h3><p class="desc">Actual vs. agreed unit price</p>${priceChart || '<div class="empty">No data</div>'}</div>
+      <div class="panel lead-summary-panel"><h3>Lead time</h3><p class="desc">Average agreed vs. actual days</p>
+      <div class="lead-average-grid">
+        <div class="lead-average-item"><span>Average agreed</span><strong>${ltItems.length ? (ltItems.reduce((sum,s)=>sum+s.leadAgreedAvg,0)/ltItems.length) .toFixed(0) : '—'}<small>${ltItems.length?' days':''}</small></strong></div>
+        <div class="lead-average-item"><span>Average actual</span><strong>${ltItems.filter(s=>isNum(s.leadActualAvg)).length ? (ltItems.filter(s=>isNum(s.leadActualAvg)).reduce((sum,s)=>sum+s.leadActualAvg,0)/ltItems.filter(s=>isNum(s.leadActualAvg)).length) .toFixed(0) : '—'}<small>${ltItems.some(s=>isNum(s.leadActualAvg))?' days':''}</small></strong></div>
+      </div>${leadChart || '<div class="empty">No data</div>'}</div>
+      
       <div class="panel"><h3>Volume fill rate</h3><p class="desc">Delivered ÷ agreed volume (marker = 100%)</p>${volChart || '<div class="empty">No data</div>'}</div>
       <div class="panel"><h3>Warranty comparison</h3><p class="desc">Cases by supplier and the part numbers with the most reported issues.</p>${warChart}</div>
     </div>`;
